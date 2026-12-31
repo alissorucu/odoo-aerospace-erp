@@ -1,8 +1,8 @@
 # Havacılık Üretimi için Odoo 19 Demosu
 
 Kurgu bir İHA üreticisinin satış siparişinden sevkiyata akışı ve Odoo Community'de bulunmayan
-kalite katmanı: onaylı tedarikçi, giriş kontrol ve son kabul, karantina, uygunsuzluk (NCR),
-geri çağırma ve As-Built kaydı.
+kalite katmanı: onaylı tedarikçi, giriş kontrol ve son kabul, karantina, kalibrasyon takibi,
+uygunsuzluk (NCR), mühendislik değişikliği (ECO), geri çağırma ve As-Built kaydı.
 
 ![Kalite genel bakış](docs/img/genel-bakis.png)
 
@@ -16,7 +16,9 @@ geri çağırma ve As-Built kaydı.
 | Satış, satınalma, stok, üretim (MRP), muhasebe | Giriş kontrol, son kabul ve kontrol planları |
 | Lot/seri takibi, ürün ağacı, raf ömrü tarihi | Karantina: serbest olmayan lot ayrılamaz, kullanılamaz |
 | | NCR: iade, hurda ve yeniden işleme kararı stokta uygulanır |
-| | As-Built PDF'i, geri çağırma kapsamı, yerli katkı göstergesi |
+| | Ölçüm cihazı ve kalibrasyon: sapmış cihazdan şüpheli lotlara ve uçaklara iz sürme |
+| | Mühendislik değişikliği: kilitli ürün ağacı, ikinci kişi onayı, açık emirlerin yönetimi |
+| | İlk ürün kontrol raporu, As-Built PDF'i, geri çağırma kapsamı, yerli katkı göstergesi |
 | | Gösterge paneli ve kalite analizi |
 
 ## Kurulum
@@ -29,8 +31,8 @@ Gerekenler: Docker Desktop ve Python 3.
 ```
 
 Adres: http://127.0.0.1:8069, yalnızca bu bilgisayardan erişilir. Yönetici: `admin` / `admin`.
-Rol kullanıcıları (satınalma, depo, üretim, kalite, kalite yöneticisi) ve demo parolaları:
-[`veri/08_res.users.csv`](veri/08_res.users.csv).
+Rol kullanıcıları (satınalma, depo, üretim, tasarım mühendisi, kalite, kalite yöneticisi) ve demo parolaları:
+[`veri/04_res.users.csv`](veri/04_res.users.csv).
 
 | İş | Komut |
 |---|---|
@@ -52,8 +54,8 @@ Parolalar demo içindir. Bu kurulum internete açılmamalıdır.
 | `scripts/` | JSON-2 API ile veri aktarımı ve örnek senaryo |
 | `kurulum/` | Kurulum, geçmiş veri ve test betikleri |
 | `docs/01-analiz-ve-kapsam.md` | Problem, süreç, gereksinimler, test eşlemesi, sınırlar |
-| `docs/02-kullanici-kilavuzu.md` | Rol bazlı kullanım ve 5 dakikalık sunum akışı |
-| `docs/03-rapor-sorgulari.md` | SQL sorguları (tedarikçi, geri çağırma, NCR) |
+| `docs/02-kullanici-kilavuzu.md` | Rol bazlı kullanım ve 8 dakikalık sunum akışı |
+| `docs/03-rapor-sorgulari.md` | SQL sorguları (tedarikçi, geri çağırma, NCR, kalibrasyon, revizyon) |
 
 ## API anahtarı
 

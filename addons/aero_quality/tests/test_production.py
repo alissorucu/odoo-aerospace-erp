@@ -47,18 +47,19 @@ class TestProduction(AeroCommon):
             }
         )
 
-    def _delivery(self, lot):
+    def _delivery(self, lot, source=None):
+        source = source or self.stock_location
         picking = self.env["stock.picking"].create(
             {
                 "picking_type_id": self.warehouse.out_type_id.id,
-                "location_id": self.stock_location.id,
+                "location_id": source.id,
                 "location_dest_id": self.env.ref("stock.stock_location_customers").id,
                 "move_ids": [
                     Command.create(
                         {
                             "product_id": lot.product_id.id,
                             "product_uom_qty": 1,
-                            "location_id": self.stock_location.id,
+                            "location_id": source.id,
                             "location_dest_id": self.env.ref("stock.stock_location_customers").id,
                         }
                     )
@@ -98,6 +99,11 @@ class TestProduction(AeroCommon):
             # 5 in stock, 4 per wing: the second order gets the last one and no blocked lot.
             self.assertEqual(order.move_raw_ids.lot_ids, usable)
             self.assertEqual(order.move_raw_ids.quantity, expected)
+        # A move fed by another move asks for one lot in particular: refused as well.
+        _vals, taken = order.move_raw_ids._update_reserved_quantity_vals(
+            1, self.stock_location, lot_id=blocked
+        )
+        self.assertFalse(taken)
 
     def test_expired_lot_cannot_be_consumed(self):
         """R5: shelf life is checked at the moment of use."""
@@ -230,3 +236,65 @@ class TestProduction(AeroCommon):
     def test_local_content_without_cost(self):
         self.prepreg.standard_price = 0
         self.assertEqual(self.wing_bom.aero_local_rate, 0)
+
+    def test_blocked_lot_cannot_be_slipped_in(self):
+        """R5: typing the lot by name, or changing it after completion, does not get around."""
+        good = self._released_stock(self.prepreg, "P-1", 10)
+        blocked = self._released_stock(self.prepreg, "P-2", 10)
+        blocked.aero_quality_state = "quarantine"
+        order = self._start(self.wing, self.wing_bom, "W-1")
+        line = order.move_raw_ids.move_line_ids
+        self.assertEqual(line.lot_id, good)
+
+        line.write({"lot_id": False, "lot_name": "P-2"})
+        with self.assertRaisesRegex(UserError, "Quarantine"), self.env.cr.savepoint():
+            order.button_mark_done()
+
+        line.write({"lot_id": good.id, "lot_name": False})
+        order.button_mark_done()
+        self.assertEqual(order.state, "done")
+        with self.assertRaisesRegex(UserError, "Quarantine"), self.env.cr.savepoint():
+            order.move_raw_ids.move_line_ids.lot_id = blocked
+
+    def test_scrapped_lot_cannot_be_delivered(self):
+        """R5: what left the stock as scrap does not come back as a delivery."""
+        scrap = self.env["stock.location"].create({"name": "Scrap yard", "usage": "inventory"})
+        lot = self.env["stock.lot"].create(
+            {"name": "UAV-9", "product_id": self.uav.id, "aero_quality_state": "rejected"}
+        )
+        self.env["stock.quant"]._update_available_quantity(self.uav, scrap, 1, lot_id=lot)
+        delivery = self._delivery(lot, source=scrap)
+        move = delivery.move_ids
+        move.move_line_ids.unlink()
+        move.move_line_ids = [
+            Command.create(
+                {
+                    "product_id": self.uav.id,
+                    "lot_id": lot.id,
+                    "quantity": 1,
+                    "location_id": scrap.id,
+                    "location_dest_id": delivery.location_dest_id.id,
+                }
+            )
+        ]
+        with self.assertRaisesRegex(UserError, "Rejected"), self.env.cr.savepoint():
+            self._validate(delivery)
+
+    def test_one_serial_number_per_order(self):
+        """R8: two serial numbers on one order would list each other's components."""
+        self._released_stock(self.prepreg, "P-1", 20)
+        order = (
+            self.env["mrp.production"]
+            .with_user(self.producer)
+            .create({"product_id": self.wing.id, "product_qty": 2, "bom_id": self.wing_bom.id})
+        )
+        order.action_confirm()
+        order.action_assign()
+        order.lot_producing_ids = self.env["stock.lot"].create(
+            [{"name": name, "product_id": self.wing.id} for name in ("W-1", "W-2")]
+        )
+        order.qty_producing = 2
+        order.set_qty_producing()
+        order.move_raw_ids.picked = True
+        with self.assertRaisesRegex(UserError, "own manufacturing order"):
+            order.button_mark_done()

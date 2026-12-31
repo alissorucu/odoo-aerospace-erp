@@ -11,8 +11,9 @@ class StockMove(models.Model):
             return self.with_context(aero_usable_only=True)
         return self
 
-    def _update_reserved_quantity(self, need, location_id, lot_id=None, package_id=None, owner_id=None, strict=True):
-        return super(StockMove, self._aero_reserving())._update_reserved_quantity(
+    def _update_reserved_quantity_vals(self, need, location_id, lot_id=None, package_id=None, owner_id=None, strict=True):
+        # Not _update_reserved_quantity: a move fed by another move calls this one directly.
+        return super(StockMove, self._aero_reserving())._update_reserved_quantity_vals(
             need, location_id, lot_id, package_id, owner_id, strict
         )
 

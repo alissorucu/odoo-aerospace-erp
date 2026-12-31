@@ -104,6 +104,28 @@
         <field name="model">mrp.bom</field>
         <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
         <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="alert" invisible="not aero_locked">
+                    This revision is released, its components cannot be changed any more.
+                    Use an engineering change to replace it.
+                </div>
+            </xpath>
+            <div name="button_box" position="inside">
+                <field name="aero_locked" invisible="1"/>
+                <button name="action_aero_changes" type="object" class="oe_stat_button" icon="fa-random"
+                        invisible="not aero_locked and aero_change_count == 0">
+                    <field name="aero_change_count" widget="statinfo" string="Engineering Changes"/>
+                </button>
+            </div>
+            <field name="bom_line_ids" position="attributes">
+                <attribute name="readonly">aero_locked</attribute>
+            </field>
+            <field name="product_qty" position="attributes">
+                <attribute name="readonly">aero_locked</attribute>
+            </field>
+            <field name="code" position="attributes">
+                <attribute name="readonly">aero_locked</attribute>
+            </field>
             <field name="code" position="after">
                 <field name="aero_material_cost"/>
                 <field name="aero_local_rate"/>

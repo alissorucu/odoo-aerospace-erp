@@ -7,17 +7,19 @@
 | Satınalma | `satinalma` | Sipariş açar. Kritik parçayı yalnızca onaylı tedarikçiden onaylatabilir |
 | Depo | `depo` | Mal kabul ve transfer yapar. Lotun kalite durumunu değiştiremez |
 | Üretim | `uretim` | Üretim emrini yürütür. Yalnızca serbest lotları kullanabilir |
-| Kalite Personeli | `kalite` | Kontrolü sonuçlandırır, NCR açar. Kabul sınırlarını değiştiremez |
-| Kalite Yöneticisi | `kalite.yonetici` | NCR kararını verir, onaylı tedarikçileri ve kontrol planlarını yönetir |
+| Tasarım Mühendisi | `muhendis` | Ürün ağacını yönetir, mühendislik değişikliği açar. Kendi değişikliğini onaylayamaz |
+| Kalite Personeli | `kalite` | Kontrolü sonuçlandırır, NCR açar, kalibrasyon kaydeder. Kabul sınırlarını değiştiremez |
+| Kalite Yöneticisi | `kalite.yonetici` | NCR ve mühendislik değişikliği kararını verir, ilk ürünü kabul eder, onaylı tedarikçileri, cihazları ve kontrol planlarını yönetir |
 
-Parolalar `veri/08_res.users.csv` dosyasındadır. Yetki: Ayarlar > Kullanıcılar > *Havacılık Kalite*.
+Parolalar `veri/04_res.users.csv` dosyasındadır. Yetki: Ayarlar > Kullanıcılar > *Havacılık Kalite*.
 
 ## Günlük işler
 
 **Güne başlarken.** Havacılık Kalite > Genel Bakış. Kutulara ve çubuklara tıklayınca ilgili kayıtlar açılır.
 
 **Kontrol.** Havacılık Kalite > Kontroller. Bekleyen kaydı açın, ölçümleri ve uygunluk sertifikası
-numarasını girin.
+numarasını girin. Ölçüm cihazı plandan gelir. Başka cihaz kullandıysanız değiştirin: listede yalnızca
+kalibrasyonu geçerli olanlar çıkar.
 - Hepsi uygunsa **Kabul Et ve Lotu Serbest Bırak**.
 - Değilse **Reddet ve NCR Aç**: lot reddedilir, NCR ölçülen değerle açılır.
 
@@ -31,6 +33,28 @@ numarasını girin.
 | Yeniden İşle ve Tekrar Kontrol Et | Lot karantinaya döner, yeni kontrol açılır |
 | Tedarikçiye İade | Bu lot için iade sevkiyatı hazırlanır, depo sevk eder |
 | Hurda | Lot stoktan hemen düşülür |
+
+**Kalibrasyon.** Havacılık Kalite > Kalibrasyon > Kalibrasyonlar > **Yeni**. Cihazı, sertifika numarasını
+ve laboratuvarın cihazı nasıl bulduğunu girip **Onayla** deyin.
+
+| Bulunduğu durum | Sonuç |
+|---|---|
+| Tolerans İçinde | Cihaz yeni bitiş tarihine kadar kullanılır |
+| Tolerans Dışı, Ayarlandı | Cihaz kullanılır, ama önceki kalibrasyondan bu yana kabul ettiği lotlar şüphelidir |
+| Tolerans Dışı, Hizmet Dışı | Lotlar aynı şekilde şüphelidir, cihaz kontrollerde seçilemez |
+
+**Şüpheli** düğmesi kontrolleri, **Etkilenen Ürün** bu lotları içeren montaj ve uçakları açar. Kalite
+yöneticisi **Stoktaki Lotları Geri Çek** ile henüz kullanılmamış lotları karantinaya alır.
+
+**Mühendislik değişikliği.** Üretim yapılmış kritik ürün ağacı kilitlidir. Ürün ağacındaki
+**Mühendislik Değişiklikleri** düğmesinden veya bir NCR'nin içinden yeni kayıt açın.
+1. Mühendis: **Yeni Revizyon Oluştur**, bileşenleri değiştir, gerekçeyi ve açık üretim emirlerinin
+   ne olacağını yaz, **Onaya Gönder**.
+2. Kalite yöneticisi: farkları, birim maliyet ve yerli katkı etkisini incele. **Onayla ve Yayımla**,
+   **Geri Gönder** veya **Reddet**.
+
+**İlk ürün.** Yeni revizyonla üretilen ilk kritik ürünün son kabulünü yalnızca kalite yöneticisi yapabilir.
+Kontrol tamamlanınca **İlk Ürün Raporu** alınabilir.
 
 **As-Built.** Stok > Ürünler > Partiler / Seri Numaraları > uçağın seri numarası > **As-Built**.
 
@@ -46,8 +70,12 @@ montaj ve uçaklar listelenir.
 | "Kalite durumu: Karantina" | Lotun kontrolü bekliyor |
 | "Raf ömrü ... doldu" | Başka lot seçin veya lotu hurdaya ayırın |
 | "uygunluk sertifikası numarası zorunludur" | Kritik parçada tedarikçinin sertifika numarasını girin |
+| "kontrolde kullanılamaz. Kalibrasyon durumu: ..." | Kalibrasyonu geçerli başka bir cihazla ölçün |
+| "kritik bir ürünün yayımlanmış revizyonudur" | Ürün ağacını değiştirmek yerine mühendislik değişikliği açın |
+| "yayımlanmış bir revizyon değil" | Üretim emrinde geçerli revizyonu seçin |
+| "ilk ürün kontrolüdür" | Kabulü kalite yöneticisi yapmalı |
 
-## 5 dakikalık sunum akışı
+## 8 dakikalık sunum akışı
 
 1. **Problem (30 sn).** Standart ERP parçanın geldiğini bilir. Havacılıkta uygun olduğunu da
    kanıtlaması gerekir. Genel Bakış ekranını gösterin.
@@ -58,5 +86,9 @@ montaj ve uçaklar listelenir.
    girip kapatın. İade sevkiyatının hazırlandığını gösterin.
 5. **As-Built.** `DH100-0001` raporunda son kabulü ve servo lotunun sapma iznini gösterin.
 6. **Geri çağırma.** `PRP-2611-A` lotunda **Takıldığı Ürün**: gövde, kanatlar ve uçak.
+7. **Sapmış cihaz** (`kalite`). Kalibrasyonlar'daki taslak: `MLT-01` multimetresi düşük okuyor. Şüpheli kontrolleri
+   ve etkilenen ürünleri gösterin, **Onayla**. Sonra `kalite.yonetici` ile **Stoktaki Lotları Geri Çek**.
+8. **Mühendislik değişikliği** (`kalite.yonetici`). Kanadın Rev.B değişikliğinde farkları ve maliyeti gösterin,
+   **Onayla ve Yayımla**. Bekleyen üretim emrinin 28 cıvatayla Rev.B'ye geçtiğini gösterin.
 
-3. ve 4. adım veriyi değiştirir. Öncesinde README'deki komutla yedek alın.
+3, 4, 7 ve 8. adımlar veriyi değiştirir. Öncesinde README'deki komutla yedek alın.

@@ -4,7 +4,7 @@
         <Layout display="display">
             <div class="o_aero_dashboard container-xxl p-3">
                 <div class="row g-3 mb-3">
-                    <div t-foreach="state.data.kpis" t-as="kpi" t-key="kpi.model + kpi_index" class="col-6 col-xl-3">
+                    <div t-foreach="state.data.kpis" t-as="kpi" t-key="kpi.model + kpi_index" class="col-6 col-md-4 col-xl-2">
                         <button class="o_aero_tile card w-100 h-100 p-3 text-start" t-on-click="() => this.openKpi(kpi)">
                             <span class="text-muted" t-out="kpi.label"/>
                             <span class="o_aero_value" t-out="kpi.value"/>
@@ -69,7 +69,7 @@
                         <table class="table table-hover mb-0">
                             <thead>
                                 <tr>
-                                    <th>Reference</th><th>Product</th><th>Lot</th><th>Status</th><th class="text-end">Days</th>
+                                    <th>Reference</th><th>Product</th><th>Lot / Revision</th><th>Status</th><th class="text-end">Days</th>
                                 </tr>
                             </thead>
                             <tbody>

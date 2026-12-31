@@ -32,6 +32,8 @@
                 <header>
                     <button name="action_pass" type="object" string="Pass and Release Lot" class="btn-primary"
                             invisible="state != 'draft'" groups="aero_quality.group_aero_quality_user"/>
+                    <button name="%(action_report_first_article)d" type="action" string="First Article Report"
+                            invisible="not first_article or state == 'draft'"/>
                     <button name="action_fail" type="object" string="Fail and Open NCR"
                             invisible="state != 'draft'" groups="aero_quality.group_aero_quality_user"
                             confirm="The lot will be rejected and a nonconformance report opened. Continue?"/>
@@ -39,6 +41,9 @@
                 </header>
                 <sheet>
                     <widget name="web_ribbon" title="Failed" bg_color="text-bg-danger" invisible="state != 'failed'"/>
+                    <div class="alert alert-info" role="alert" invisible="not first_article or state != 'draft'">
+                        First product built with this revision. A quality manager has to accept it.
+                    </div>
                     <div class="oe_title">
                         <span class="o_form_label"><field name="inspection_type" readonly="1"/></span>
                         <h1><field name="name"/></h1>
@@ -58,7 +63,9 @@
                             <field name="partner_id" invisible="not partner_id"/>
                             <field name="picking_id" invisible="not picking_id"/>
                             <field name="production_id" invisible="not production_id"/>
+                            <field name="first_article" invisible="not first_article"/>
                             <field name="origin_nonconformance_id" invisible="not origin_nonconformance_id"/>
+                            <field name="origin_calibration_id" invisible="not origin_calibration_id"/>
                             <field name="coc_required" invisible="1"/>
                             <field name="coc_number" readonly="state != 'draft'" invisible="inspection_type != 'incoming'"
                                    placeholder="Mandatory for critical parts"/>
@@ -75,10 +82,18 @@
                                 <list editable="bottom" delete="0" decoration-danger="result == 'fail'">
                                     <field name="sequence" widget="handle"/>
                                     <field name="name" readonly="id"/>
-                                    <field name="check_type" readonly="id"/>
-                                    <field name="value_min" invisible="check_type != 'measure'" readonly="id"/>
-                                    <field name="value_max" invisible="check_type != 'measure'" readonly="id"/>
-                                    <field name="unit" invisible="check_type != 'measure'" readonly="id"/>
+                                    <field name="requirement" width="125px"/>
+                                    <!-- To type in a measurement that is not in the plan. -->
+                                    <field name="check_type" readonly="id" optional="hide"/>
+                                    <field name="value_min" invisible="check_type != 'measure'" readonly="id" optional="hide"/>
+                                    <field name="value_max" invisible="check_type != 'measure'" readonly="id" optional="hide"/>
+                                    <field name="unit" invisible="check_type != 'measure'" readonly="id" optional="hide"/>
+                                    <field name="requires_instrument" column_invisible="1"/>
+                                    <field name="equipment_id" invisible="check_type != 'measure'"
+                                           domain="[('aero_measuring', '=', True), ('aero_calibration_due', '&gt;=', 'today')]"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="calibration_id" column_invisible="parent.state == 'draft'" optional="show"
+                                           options="{'no_open': True}"/>
                                     <field name="measured_value" invisible="check_type != 'measure'"/>
                                     <field name="is_measured" invisible="check_type != 'measure'" widget="boolean_toggle" options="{'autosave': False}"/>
                                     <field name="visual_result" invisible="check_type != 'visual'"/>
@@ -121,6 +136,7 @@
                 <separator/>
                 <filter name="incoming" string="Incoming" domain="[('inspection_type', '=', 'incoming')]"/>
                 <filter name="final" string="Final Acceptance" domain="[('inspection_type', '=', 'final')]"/>
+                <filter name="first_article" string="First Article" domain="[('first_article', '=', True)]"/>
                 <separator/>
                 <filter name="inspection_date" string="Inspected On" date="inspection_date"/>
                 <group>
@@ -163,6 +179,8 @@
                             <field name="value_min" invisible="check_type != 'measure'"/>
                             <field name="value_max" invisible="check_type != 'measure'"/>
                             <field name="unit" invisible="check_type != 'measure'"/>
+                            <field name="equipment_id" invisible="check_type != 'measure'" options="{'no_create': True}"/>
+                            <field name="requires_instrument" invisible="check_type != 'measure'"/>
                         </list>
                     </field>
                 </sheet>

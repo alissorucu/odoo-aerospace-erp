@@ -9,7 +9,15 @@ class AeroNonconformance(models.Model):
     _inherit = ["aero.audit.mixin", "mail.thread", "mail.activity.mixin"]
     _order = "id desc"
 
-    _closed_states = ("closed",)
+    _initial_state = "open"
+    _locked_states = ("closed",)
+    # The lot cannot change afterwards: its status was set when the report was opened.
+    _workflow_fields = frozenset(
+        {
+            "name", "inspection_id", "product_id", "lot_id", "company_id", "decided_by_id",
+            "closed_date", "return_picking_id", "scrap_ids",
+        }
+    )
 
     name = fields.Char(string="Reference", default="/", readonly=True, copy=False)
     inspection_id = fields.Many2one(
@@ -69,11 +77,20 @@ class AeroNonconformance(models.Model):
     reinspection_ids = fields.One2many(
         "aero.inspection", "origin_nonconformance_id", string="Re-inspections"
     )
+    engineering_change_ids = fields.One2many(
+        "aero.engineering.change", "nonconformance_id", string="Engineering Changes"
+    )
+    engineering_change_count = fields.Integer(compute="_compute_engineering_change_count")
 
     @api.depends("lot_id")
     def _compute_affected_lot_count(self):
         for ncr in self:
             ncr.affected_lot_count = len(ncr.lot_id._aero_where_used())
+
+    @api.depends("engineering_change_ids")
+    def _compute_engineering_change_count(self):
+        for ncr in self:
+            ncr.engineering_change_count = len(ncr.engineering_change_ids)
 
     @api.onchange("lot_id")
     def _onchange_lot_id(self):
@@ -87,12 +104,16 @@ class AeroNonconformance(models.Model):
         for vals in vals_list:
             if vals.get("name", "/") == "/":
                 vals["name"] = self.env["ir.sequence"].next_by_code("aero.nonconformance") or "/"
+            if "quantity" not in vals and vals.get("lot_id"):
+                vals["quantity"] = self.env["stock.lot"].sudo().browse(vals["lot_id"]).product_qty
         records = super().create(vals_list)
         # An NCR opened by hand blocks the lot too, otherwise it could still be used.
         records.lot_id.sudo().aero_quality_state = "rejected"
         return records
 
     def action_review(self):
+        if not self.env.user.has_group("aero_quality.group_aero_quality_user"):
+            raise AccessError(self.env._("Only quality staff can send a nonconformance to review."))
         for ncr in self:
             if ncr.state != "open":
                 raise UserError(self.env._("%s is not open.", ncr.name))
@@ -130,11 +151,7 @@ class AeroNonconformance(models.Model):
         getattr(ncr, f"_apply_{self.disposition}")()
 
     def _apply_use_as_is(self):
-        still_open = (self.lot_id.aero_nonconformance_ids - self).filtered(
-            lambda n: n.state != "closed"
-        )
-        if not still_open:
-            self.lot_id.aero_quality_state = "released"
+        self.lot_id._aero_update_quality_state(closing=self)
 
     def _apply_rework(self):
         self.lot_id._aero_reinspect(nonconformance=self)
@@ -149,6 +166,7 @@ class AeroNonconformance(models.Model):
             )
         quants = self._get_lot_quants()
         pending = self._get_pending_putaway()
+        waiting = self._get_waiting_quantity(quants, pending)
 
         wizard = self.env["stock.return.picking"].create(
             {"picking_id": receipt_line.move_id.picking_id.id}
@@ -169,6 +187,8 @@ class AeroNonconformance(models.Model):
                     "product_id": self.product_id.id,
                     "product_uom_id": self.product_id.uom_id.id,
                     "lot_id": self.lot_id.id,
+                    "package_id": quant.package_id.id,
+                    "owner_id": quant.owner_id.id,
                     "quantity": quant.quantity,
                     "location_id": quant.location_id.id,
                     "location_dest_id": move.location_dest_id.id,
@@ -177,19 +197,21 @@ class AeroNonconformance(models.Model):
             for quant in quants
         ]
         self.return_picking_id = picking
-        self._reduce_putaway(pending, total)
+        self._reduce_putaway(pending, waiting)
 
     def _apply_scrap(self):
         quants = self._get_lot_quants()
         pending = self._get_pending_putaway()
+        waiting = self._get_waiting_quantity(quants, pending)
         pending._do_unreserve()
-        total = sum(quants.mapped("quantity"))
         scraps = self.env["stock.scrap"].create(
             [
                 {
                     "product_id": self.product_id.id,
                     "product_uom_id": self.product_id.uom_id.id,
                     "lot_id": self.lot_id.id,
+                    "package_id": quant.package_id.id,
+                    "owner_id": quant.owner_id.id,
                     "scrap_qty": quant.quantity,
                     "location_id": quant.location_id.id,
                     "origin": self.name,
@@ -200,9 +222,10 @@ class AeroNonconformance(models.Model):
         )
         scraps.do_scrap()
         self.scrap_ids = scraps
-        self._reduce_putaway(pending, total)
+        self._reduce_putaway(pending, waiting)
 
     def _get_lot_quants(self):
+        """Everything of the lot that is in stock: a return or a scrap takes all of it."""
         quants = self.env["stock.quant"].search(
             [
                 ("lot_id", "=", self.lot_id.id),
@@ -213,6 +236,22 @@ class AeroNonconformance(models.Model):
         )
         if not quants:
             raise UserError(self.env._("Lot %s is no longer in stock.", self.lot_id.name))
+        in_stock = sum(quants.mapped("quantity"))
+        if self.product_id.uom_id.compare(in_stock, self.quantity) > 0:
+            # Never remove more than the report says: the decision cannot be undone.
+            number = self.lot_id._aero_format_number
+            raise UserError(
+                self.env._(
+                    "%(ncr)s covers %(reported)s %(uom)s, but %(in_stock)s %(uom)s of lot %(lot)s "
+                    "are in stock. A return or a scrap takes everything in stock: "
+                    "confirm it by correcting the affected quantity.",
+                    ncr=self.name,
+                    reported=number(self.quantity),
+                    in_stock=number(in_stock),
+                    uom=self.product_id.uom_id.name,
+                    lot=self.lot_id.name,
+                )
+            )
         return quants
 
     def _get_pending_putaway(self):
@@ -220,6 +259,18 @@ class AeroNonconformance(models.Model):
         received = self.lot_id._aero_received_lines().move_id
         return received.move_dest_ids.filtered(
             lambda move: move.state not in ("done", "cancel") and not move.origin_returned_move_id
+        )
+
+    def _get_waiting_quantity(self, quants, moves):
+        """How much of the lot these transfers are still waiting for.
+
+        Units that were already put away are not awaited any more, and the same transfer
+        may be waiting for another lot of the receipt.
+        """
+        return sum(
+            quant.quantity
+            for quant in quants
+            if any(quant.location_id._child_of(source) for source in moves.location_id)
         )
 
     def _reduce_putaway(self, moves, quantity):
@@ -248,6 +299,22 @@ class AeroNonconformance(models.Model):
     def action_affected_lots(self):
         self.ensure_one()
         return self.lot_id.action_aero_where_used()
+
+    def action_engineering_changes(self):
+        """List the design changes this report led to, or start the first one."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Engineering Changes"),
+            "res_model": "aero.engineering.change",
+            "view_mode": "list,form" if self.engineering_change_ids else "form",
+            "domain": [("nonconformance_id", "=", self.id)],
+            "context": {
+                "default_nonconformance_id": self.id,
+                "default_reason": "nonconformance",
+                "default_description": self.corrective_action,
+            },
+        }
 
     def action_open_return(self):
         self.ensure_one()

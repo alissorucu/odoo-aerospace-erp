@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261223\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 11:18+0000\n"
-"PO-Revision-Date: 2026-12-31 11:18+0000\n"
+"POT-Creation-Date: 2026-12-31 15:32+0000\n"
+"PO-Revision-Date: 2026-12-31 15:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: tr\n"
@@ -24,10 +24,64 @@ msgstr "%(accepted)s kabul, %(rejected)s ret"
 
 #. module: aero_quality
 #. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "%(change)s: %(revision)s is no longer the current revision."
+msgstr "%(change)s: %(revision)s artık geçerli revizyon değil."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "%(change)s: moved to %(revision)s."
+msgstr "%(change)s: %(revision)s revizyonuna geçirildi."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "%(change)s: this is only possible in the status %(state)s."
+msgstr "%(change)s: bu işlem yalnızca \"%(state)s\" durumunda yapılabilir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid ""
+"%(equipment)s cannot be used for an inspection. Calibration status: "
+"%(state)s"
+msgstr "%(equipment)s kontrolde kullanılamaz. Kalibrasyon durumu: %(state)s"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "%(inspection)s: choose the instrument used for the check %(check)s."
+msgstr "%(inspection)s: \"%(check)s\" ölçümünde kullanılan cihazı seçin."
+
+#. module: aero_quality
+#. odoo-python
 #: code:addons/aero_quality/models/inspection.py:0
 msgid "%(name)s: measured %(value)g %(unit)s, accepted %(low)g to %(high)g"
 msgstr ""
 "%(name)s: ölçülen %(value)g %(unit)s, kabul aralığı %(low)g - %(high)g"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+msgid ""
+"%(ncr)s covers %(reported)s %(uom)s, but %(in_stock)s %(uom)s of lot %(lot)s"
+" are in stock. A return or a scrap takes everything in stock: confirm it by "
+"correcting the affected quantity."
+msgstr ""
+"%(ncr)s kaydı %(reported)s %(uom)s için açılmış, ancak %(lot)s lotundan "
+"stokta %(in_stock)s %(uom)s var. İade ve hurda kararı stoktaki miktarın "
+"tamamına uygulanır: onaylamak için etkilenen miktarı düzeltin."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/mrp_production.py:0
+msgid ""
+"%(order)s: %(revision)s is not a released revision, nothing can be built "
+"with it."
+msgstr ""
+"%(order)s: %(revision)s yayımlanmış bir revizyon değil, bununla üretim "
+"yapılamaz."
 
 #. module: aero_quality
 #. odoo-python
@@ -58,10 +112,34 @@ msgstr ""
 "Lotun önce kalite kontrolünden geçmesi gerekir."
 
 #. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/audit_mixin.py:0
+msgid "%(record)s cannot be changed in the status %(state)s."
+msgstr "%(record)s \"%(state)s\" durumundayken değiştirilemez."
+
+#. module: aero_quality
 #. odoo-javascript
 #: code:addons/aero_quality/static/src/dashboard/dashboard.js:0
 msgid "%(rejected)s of %(lots)s lots rejected"
 msgstr "%(rejected)s ret, toplam %(lots)s lot"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid ""
+"%s is a first article inspection: only a quality manager can accept it."
+msgstr ""
+"%s bir ilk ürün kontrolüdür, yalnızca kalite yöneticisi kabul edebilir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/mrp_bom.py:0
+msgid ""
+"%s is a released revision of a critical product. Use an engineering change "
+"to replace it."
+msgstr ""
+"%s kritik bir ürünün yayımlanmış revizyonudur. Değiştirmek için mühendislik "
+"değişikliği açın."
 
 #. module: aero_quality
 #. odoo-python
@@ -71,15 +149,28 @@ msgstr "%s zaten tamamlanmış."
 
 #. module: aero_quality
 #. odoo-python
-#: code:addons/aero_quality/models/audit_mixin.py:0
-msgid "%s is closed and can no longer be changed."
-msgstr "%s kapandı, artık değiştirilemez."
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "%s is already confirmed."
+msgstr "%s zaten onaylanmış."
 
 #. module: aero_quality
 #. odoo-python
 #: code:addons/aero_quality/models/nonconformance.py:0
 msgid "%s is not open."
 msgstr "%s açık durumda değil."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "%s must be approved by someone other than its requester."
+msgstr ""
+"%s kaydını talep eden kişi onaylayamaz, başka bir yönetici onaylamalıdır."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "%s must be confirmed first."
+msgstr "Önce %s onaylanmalıdır."
 
 #. module: aero_quality
 #. odoo-python
@@ -107,15 +198,61 @@ msgstr "%s: lotu serbest bırakmadan önce en az bir kontrol ekleyin."
 
 #. module: aero_quality
 #. odoo-python
+#: code:addons/aero_quality/models/mrp_production.py:0
+msgid ""
+"%s: build each serial number on its own manufacturing order, so that its as-"
+"built record lists only its own components."
+msgstr ""
+"%s: her seri numarasını ayrı bir üretim emriyle üretin. Böylece As-Built "
+"kaydında yalnızca kendi parçaları yer alır."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "%s: create the new revision first."
+msgstr "%s: önce yeni revizyonu oluşturun."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "%s: describe the deviation that was found."
+msgstr "%s: bulunan sapmayı açıklayın."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "%s: enter the number of the certificate."
+msgstr "%s: sertifika numarasını girin."
+
+#. module: aero_quality
+#. odoo-python
 #: code:addons/aero_quality/models/nonconformance.py:0
 msgid "%s: enter the root cause and the decision before closing."
 msgstr "%s: kapatmadan önce kök nedeni ve kararı girin."
 
 #. module: aero_quality
 #. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "%s: enter until when the calibration is valid."
+msgstr "%s: kalibrasyonun geçerlilik tarihini girin."
+
+#. module: aero_quality
+#. odoo-python
 #: code:addons/aero_quality/models/inspection.py:0
 msgid "%s: every check must be completed and passed."
 msgstr "%s: bütün kontroller tamamlanmış ve uygun olmalı."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "%s: explain why the change is needed."
+msgstr "%s: değişikliğin gerekçesini yazın."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "%s: give the new revision its own reference."
+msgstr "%s: yeni revizyona farklı bir referans verin."
 
 #. module: aero_quality
 #. odoo-python
@@ -139,9 +276,26 @@ msgstr ""
 "%s: uygun olmayan kontrolü işaretleyin veya sorunu notlarda açıklayın."
 
 #. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "%s: the calibration date is in the future."
+msgstr "%s: kalibrasyon tarihi ileri bir tarih olamaz."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "%s: the new revision is identical to the current one."
+msgstr "%s: yeni revizyon mevcut revizyonla aynı."
+
+#. module: aero_quality
 #: model:ir.actions.report,print_report_name:aero_quality.action_report_as_built
 msgid "'As-Built - %s' % object.name"
 msgstr "'As-Built - %s' % object.name"
+
+#. module: aero_quality
+#: model:ir.actions.report,print_report_name:aero_quality.action_report_first_article
+msgid "'First Article - %s' % object.lot_id.name"
+msgstr "'Ilk Urun - %s' % object.lot_id.name"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
@@ -154,9 +308,24 @@ msgid "1. Final Acceptance"
 msgstr "1. Son Kabul"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "1. Part Number Accountability"
+msgstr "1. Parça Numarası Listesi"
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
 msgid "2. Differences With the Planned Configuration"
 msgstr "2. Planlanan Yapıdan Farklar"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "2. Materials and Purchased Parts"
+msgstr "2. Malzemeler ve Satın Alınan Parçalar"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "3. Characteristics"
+msgstr "3. Karakteristikler"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
@@ -169,6 +338,11 @@ msgid ""
 "<br/>\n"
 "                    Decided by"
 msgstr "<br/> Kararı veren:"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.maintenance_equipment_form_aero
+msgid "<span class=\"o_stat_text\">Calibration</span>"
+msgstr "<span class=\"o_stat_text\">Kalibrasyon</span>"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.partner_form_aero
@@ -191,6 +365,12 @@ msgid "<strong>Completed On:</strong>"
 msgstr "<strong>Tamamlanma:</strong>"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "<strong>Engineering changes built in:</strong>"
+msgstr "<strong>Uygulanmış mühendislik değişiklikleri:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
 msgid "<strong>Inspection:</strong>"
 msgstr "<strong>Kontrol:</strong>"
@@ -202,8 +382,14 @@ msgstr "<strong>Lot / Seri No:</strong>"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 msgid "<strong>Manufacturing Order:</strong>"
 msgstr "<strong>Üretim Emri:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "<strong>Nonconformance:</strong>"
+msgstr "<strong>Uygunsuzluk:</strong>"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
@@ -212,6 +398,7 @@ msgstr "<strong>Açılış:</strong>"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
 msgid "<strong>Product:</strong>"
 msgstr "<strong>Ürün:</strong>"
@@ -222,7 +409,18 @@ msgid "<strong>Quality Status:</strong>"
 msgstr "<strong>Kalite Durumu:</strong>"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "<strong>Reason:</strong>"
+msgstr "<strong>Neden:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "<strong>Revision:</strong>"
+msgstr "<strong>Revizyon:</strong>"
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 msgid "<strong>Serial Number:</strong>"
 msgstr "<strong>Seri No:</strong>"
 
@@ -232,6 +430,7 @@ msgid "<strong>Severity:</strong>"
 msgstr "<strong>Önem:</strong>"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
 msgid "<strong>Status:</strong>"
 msgstr "<strong>Durum:</strong>"
@@ -246,6 +445,12 @@ msgstr "<strong>Tedarikçi:</strong>"
 #: code:addons/aero_quality/models/inspection.py:0
 msgid "A completed inspection cannot be deleted."
 msgstr "Tamamlanmış bir kontrol silinemez."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "A confirmed calibration cannot be deleted."
+msgstr "Onaylanmış kalibrasyon silinemez."
 
 #. module: aero_quality
 #: model_terms:ir.actions.act_window,help:aero_quality.action_nonconformance
@@ -293,6 +498,8 @@ msgid "Accepted Range"
 msgstr "Kabul Aralığı"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_needaction
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_needaction
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_needaction
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_needaction
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_needaction
@@ -305,6 +512,8 @@ msgid "Active"
 msgstr "Etkin"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__activity_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__activity_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_ids
@@ -312,6 +521,8 @@ msgid "Activities"
 msgstr "Aktiviteler"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__activity_exception_decoration
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__activity_exception_decoration
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_exception_decoration
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_exception_decoration
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_exception_decoration
@@ -319,6 +530,8 @@ msgid "Activity Exception Decoration"
 msgstr "Etkinlik İstisna Dekorasyonu"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__activity_state
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__activity_state
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_state
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_state
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_state
@@ -326,6 +539,8 @@ msgid "Activity State"
 msgstr "Aktivite Durumu"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__activity_type_icon
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__activity_type_icon
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_type_icon
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_type_icon
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_type_icon
@@ -336,6 +551,21 @@ msgstr "Aktivite Türü İmgesi"
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
 msgid "Actual"
 msgstr "Gerçekleşen"
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_measuring_instrument
+msgid "Add a measuring instrument"
+msgstr "Ölçüm cihazı ekleyin"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change_line__kind__added
+msgid "Added"
+msgstr "Eklendi"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__aero_change_count
+msgid "Aero Change Count"
+msgstr "Değişiklik Sayısı"
 
 #. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_purchase_order__aero_export_controlled
@@ -381,11 +611,17 @@ msgid "Aerospace Quality"
 msgstr "Havacılık Kalite"
 
 #. module: aero_quality
+#: model:ir.actions.server,name:aero_quality.cron_remind_calibration_ir_actions_server
+msgid "Aerospace Quality: remind due calibrations"
+msgstr "Havacılık Kalite: yaklaşan kalibrasyonları hatırlat"
+
+#. module: aero_quality
 #: model:ir.actions.server,name:aero_quality.cron_remind_expiring_approvals_ir_actions_server
 msgid "Aerospace Quality: remind expiring supplier approvals"
 msgstr "Havacılık Kalite: süresi dolan tedarikçi onaylarını hatırlat"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__affected_lot_count
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__affected_lot_count
 msgid "Affected Products"
 msgstr "Etkilenen Ürün"
@@ -400,6 +636,11 @@ msgstr "Etkilenen Miktar"
 #: code:addons/aero_quality/models/stock_lot.py:0
 msgid "Affected by %s"
 msgstr "%s lotundan etkilenenler"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__quantity_after
+msgid "After"
+msgstr "Yeni"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
@@ -438,6 +679,11 @@ msgid "Analysis"
 msgstr "Analiz"
 
 #. module: aero_quality
+#: model:ir.model.constraint,message:aero_quality.constraint_aero_engineering_change_one_change_per_revision
+msgid "Another engineering change is already open for this revision."
+msgstr "Bu revizyon için zaten açık bir mühendislik değişikliği var."
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
 msgid "Apply Decision and Close"
 msgstr "Kararı Uygula ve Kapat"
@@ -454,6 +700,12 @@ msgid "Approve a supplier"
 msgstr "Bir tedarikçiyi onaylayın"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "Approve and Release"
+msgstr "Onayla ve Yayımla"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__state__approved
 #: model:ir.model.fields.selection,name:aero_quality.selection__res_partner__aero_approval_state__approved
 msgid "Approved"
 msgstr "Onaylı"
@@ -481,6 +733,13 @@ msgid "As-Built Record"
 msgstr "As-Built Kaydı"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__result
+msgid "As-Found Result"
+msgstr "Bulunduğu Durum"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_attachment_count
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_attachment_count
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_attachment_count
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_attachment_count
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_attachment_count
@@ -505,9 +764,19 @@ msgid "Basis"
 msgstr "Dayanak"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__quantity_before
+msgid "Before"
+msgstr "Mevcut"
+
+#. module: aero_quality
 #: model:ir.model,name:aero_quality.model_mrp_bom
 msgid "Bill of Material"
 msgstr "Ürün Reçetesi"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_mrp_bom_line
+msgid "Bill of Material Line"
+msgstr "Ürün Ağacı Satırı"
 
 #. module: aero_quality
 #. odoo-python
@@ -516,11 +785,62 @@ msgid "Blocked Lots in Stock"
 msgstr "Stoktaki Bloke Lot"
 
 #. module: aero_quality
-#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__categ_id
-msgid "Categ"
-msgstr ""
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "Calibrate the instrument"
+msgstr "Cihazı kalibre ettirin"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_measuring_instrument_search
+msgid "Calibrated"
+msgstr "Kalibrasyonu Geçerli"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__requires_instrument
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__requires_instrument
+msgid "Calibrated Instrument Required"
+msgstr "Kalibreli Cihaz Zorunlu"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__date
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_search
+msgid "Calibrated On"
+msgstr "Kalibrasyon Tarihi"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_maintenance_equipment__aero_calibration_due
+msgid "Calibrated Until"
+msgstr "Kalibrasyon Bitişi"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_calibration
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__calibration_id
+#: model:ir.ui.menu,name:aero_quality.menu_aero_calibration
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
+msgid "Calibration"
+msgstr "Kalibrasyon"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_maintenance_equipment__aero_calibration_state
+msgid "Calibration Status"
+msgstr "Kalibrasyon Durumu"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+#: model:ir.actions.act_window,name:aero_quality.action_calibration
+#: model:ir.model.fields,field_description:aero_quality.field_maintenance_equipment__aero_calibration_ids
+#: model:ir.ui.menu,name:aero_quality.menu_aero_calibration_record
+msgid "Calibrations"
+msgstr "Kalibrasyonlar"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_measuring_instrument_search
+msgid "Category"
+msgstr "Kategori"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__certificate_file
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__certificate_file
 msgid "Certificate"
 msgstr "Sertifika"
@@ -531,19 +851,39 @@ msgid "Certificate File"
 msgstr "Sertifika Dosyası"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__certificate_filename
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__certificate_filename
 msgid "Certificate Filename"
 msgstr "Sertifika Dosya Adı"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__certificate_number
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__certificate_number
 msgid "Certificate Number"
 msgstr "Sertifika No"
 
 #. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__coc_number
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 msgid "Certificate of Conformity"
 msgstr "Uygunluk Sertifikası"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__kind
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "Change"
+msgstr "Değişiklik"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/dashboard.py:0
+msgid "Changes to Approve"
+msgstr "Onay Bekleyen Değişiklik"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "Characteristic"
+msgstr "Karakteristik"
 
 #. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__name
@@ -580,6 +920,7 @@ msgid "Coc Required"
 msgstr "Uygunluk Sertifikası Zorunlu"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__company_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__company_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__company_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__company_id
@@ -587,7 +928,9 @@ msgid "Company"
 msgstr "Firma"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__product_id
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_search
 msgid "Component"
 msgstr "Parça"
 
@@ -597,15 +940,46 @@ msgid "Configuration"
 msgstr "Yapılandırma"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_calibration__state__confirmed
+msgid "Confirmed"
+msgstr "Onaylandı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__confirmed_by_id
+msgid "Confirmed By"
+msgstr "Onaylayan"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "Conforms"
+msgstr "Uygunluk"
+
+#. module: aero_quality
 #: model:ir.model,name:aero_quality.model_res_partner
 msgid "Contact"
 msgstr "Kontak"
 
 #. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__corrective_action
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__reason__nonconformance
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
 msgid "Corrective Action"
 msgstr "Düzeltici Faaliyet"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__cost_change
+msgid "Cost Change per Unit"
+msgstr "Birim Maliyet Farkı"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "Create New Revision"
+msgstr "Yeni Revizyon Oluştur"
 
 #. module: aero_quality
 #: model_terms:ir.actions.act_window,help:aero_quality.action_inspection_template
@@ -613,6 +987,9 @@ msgid "Create an inspection plan"
 msgstr "Bir kontrol planı oluşturun"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__create_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__create_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__create_uid
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__create_uid
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__create_uid
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__create_uid
@@ -623,6 +1000,9 @@ msgid "Created by"
 msgstr "Tarafından oluşturuldu"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__create_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__create_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__create_date
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__create_date
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__create_date
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__create_date
@@ -660,14 +1040,25 @@ msgstr ""
 "sipariş edilebilir."
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__bom_id
+msgid "Current Revision"
+msgstr "Mevcut Revizyon"
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_where_used_list
 msgid "Customer"
 msgstr "Müşteri"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 msgid "Customer Representative"
 msgstr "Müşteri Temsilcisi"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__reason__customer
+msgid "Customer Request"
+msgstr "Müşteri Talebi"
 
 #. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection__inspection_type__return
@@ -682,9 +1073,15 @@ msgid "Days"
 msgstr "Gün"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__decided_by_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__decided_by_id
 msgid "Decided By"
 msgstr "Kararı Veren"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__decided_date
+msgid "Decided On"
+msgstr "Karar Tarihi"
 
 #. module: aero_quality
 #: model:res.groups,comment:aero_quality.group_aero_quality_manager
@@ -697,12 +1094,14 @@ msgstr ""
 #. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__disposition
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
 msgid "Decision"
 msgstr "Karar"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change_line__uom_id
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__uom_id
 msgid "Default unit of measure used for all stock operations."
 msgstr "Bütün stok hareketleri için kullanılan varsayılan ölçü birimi."
@@ -714,7 +1113,26 @@ msgid "Description"
 msgstr "Açıklama"
 
 #. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__reason__improvement
+msgid "Design Improvement"
+msgstr "Tasarım İyileştirme"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__deviation
+msgid "Deviation Found"
+msgstr "Bulunan Sapma"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__line_ids
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "Differences"
+msgstr "Farklar"
+
+#. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_audit_mixin__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__display_name
@@ -723,10 +1141,13 @@ msgstr "Açıklama"
 #: model:ir.model.fields,field_description:aero_quality.field_aero_quality_dashboard__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_maintenance_equipment__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom_line__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_mrp_production__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_product_template__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_res_partner__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_stock_location__display_name
 #: model:ir.model.fields,field_description:aero_quality.field_stock_lot__display_name
@@ -736,6 +1157,13 @@ msgstr "Açıklama"
 #: model:ir.model.fields,field_description:aero_quality.field_stock_quant__display_name
 msgid "Display Name"
 msgstr "İsim Göster"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_calibration__state__draft
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__state__draft
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_search
+msgid "Draft"
+msgstr "Taslak"
 
 #. module: aero_quality
 #: model:ir.model.fields,help:aero_quality.field_product_product__aero_requires_inspection
@@ -749,7 +1177,61 @@ msgstr ""
 " alındığında, üretilen parçada üretim bitince."
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_maintenance_equipment__aero_calibration_due
+msgid ""
+"Empty when the instrument may not be used: never calibrated, or found out of"
+" tolerance."
+msgstr ""
+"Cihaz kullanılamıyorsa boştur: hiç kalibre edilmemiş veya tolerans dışı "
+"bulunmuştur."
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_engineering_change
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__change_id
+msgid "Engineering Change"
+msgstr "Mühendislik Değişikliği"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__engineering_change_count
+msgid "Engineering Change Count"
+msgstr "Mühendislik Değişikliği Sayısı"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_engineering_change_line
+msgid "Engineering Change Difference"
+msgstr "Mühendislik Değişikliği Farkı"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/mrp_bom.py:0
+#: code:addons/aero_quality/models/nonconformance.py:0
+#: model:ir.actions.act_window,name:aero_quality.action_engineering_change
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__engineering_change_ids
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__aero_change_ids
+#: model:ir.ui.menu,name:aero_quality.menu_aero_change
+#: model:ir.ui.menu,name:aero_quality.menu_mrp_engineering_change
+#: model_terms:ir.ui.view,arch_db:aero_quality.mrp_bom_form_aero
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "Engineering Changes"
+msgstr "Mühendislik Değişiklikleri"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__previous_id
+msgid ""
+"Every measurement taken since then is in doubt when the instrument was out "
+"of tolerance."
+msgstr ""
+"Cihaz tolerans dışı bulunduysa bu tarihten sonra yapılan bütün ölçümler "
+"şüphelidir."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
+msgid "Evidence"
+msgstr "Belgeler"
+
+#. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__state__expired
+#: model:ir.model.fields.selection,name:aero_quality.selection__maintenance_equipment__aero_calibration_state__expired
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_search
 msgid "Expired"
@@ -757,6 +1239,7 @@ msgstr "Süresi Doldu"
 
 #. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__state__expiring
+#: model:ir.model.fields.selection,name:aero_quality.selection__maintenance_equipment__aero_calibration_state__expiring
 #: model:ir.model.fields.selection,name:aero_quality.selection__res_partner__aero_approval_state__expiring
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
 msgid "Expiring Soon"
@@ -804,12 +1287,48 @@ msgid "Finding"
 msgstr "Bulgu"
 
 #. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__open_order_policy__keep
+msgid "Finish on the current revision"
+msgstr "Mevcut revizyonla tamamlansın"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__first_article
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
+msgid "First Article"
+msgstr "İlk Ürün"
+
+#. module: aero_quality
+#: model:ir.actions.report,name:aero_quality.action_report_first_article
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "First Article Inspection Report"
+msgstr "İlk Ürün Kontrol Raporu"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "First Article Report"
+msgstr "İlk Ürün Raporu"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__first_article
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid ""
+"First product built with this revision. A quality manager has to accept it."
+msgstr "Bu revizyonla üretilen ilk ürün. Kabulü kalite yöneticisi yapmalıdır."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "First production of the part"
+msgstr "Parçanın ilk üretimi"
+
+#. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_quality_report__part_class__flight_safety
 #: model:ir.model.fields.selection,name:aero_quality.selection__product_template__aero_part_class__flight_safety
 msgid "Flight Safety Critical"
 msgstr "Uçuş Emniyeti Kritik"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_follower_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_follower_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_follower_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_follower_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_follower_ids
@@ -817,6 +1336,8 @@ msgid "Followers"
 msgstr "Takipçiler"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_partner_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_partner_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_partner_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_partner_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_partner_ids
@@ -824,6 +1345,8 @@ msgid "Followers (Partners)"
 msgstr "Takipçiler (İş ortakları)"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__activity_type_icon
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__activity_type_icon
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__activity_type_icon
 #: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__activity_type_icon
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__activity_type_icon
@@ -831,6 +1354,8 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Yazı tipi harika simgesi ör. fa-görevler"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__has_message
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__has_message
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__has_message
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__has_message
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__has_message
@@ -838,7 +1363,15 @@ msgid "Has Message"
 msgstr "Mesaj Var"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__deviation
+msgid "How far, and in which direction, the readings were off."
+msgstr "Okumaların ne kadar ve hangi yönde saptığı."
+
+#. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_audit_mixin__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__id
@@ -847,10 +1380,13 @@ msgstr "Mesaj Var"
 #: model:ir.model.fields,field_description:aero_quality.field_aero_quality_dashboard__id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__id
+#: model:ir.model.fields,field_description:aero_quality.field_maintenance_equipment__id
 #: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__id
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom_line__id
 #: model:ir.model.fields,field_description:aero_quality.field_mrp_production__id
 #: model:ir.model.fields,field_description:aero_quality.field_product_template__id
 #: model:ir.model.fields,field_description:aero_quality.field_purchase_order__id
+#: model:ir.model.fields,field_description:aero_quality.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:aero_quality.field_res_partner__id
 #: model:ir.model.fields,field_description:aero_quality.field_stock_location__id
 #: model:ir.model.fields,field_description:aero_quality.field_stock_lot__id
@@ -867,6 +1403,8 @@ msgid "ISO 9001"
 msgstr "ISO 9001"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__activity_exception_icon
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__activity_exception_icon
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_exception_icon
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_exception_icon
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_exception_icon
@@ -874,6 +1412,8 @@ msgid "Icon"
 msgstr "Simge"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__activity_exception_icon
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__activity_exception_icon
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__activity_exception_icon
 #: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__activity_exception_icon
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__activity_exception_icon
@@ -881,6 +1421,8 @@ msgid "Icon to indicate an exception activity."
 msgstr "İstisnai bir etkinliği belirtmek için kullanılan simge."
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__message_needaction
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__message_needaction
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_needaction
 #: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__message_needaction
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__message_needaction
@@ -888,6 +1430,10 @@ msgid "If checked, new messages require your attention."
 msgstr "İşaretliyse, yeni mesajlar dikkatinize sunulacak."
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__message_has_error
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__message_has_sms_error
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__message_has_error
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__message_has_sms_error
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_has_error
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_has_sms_error
 #: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__message_has_error
@@ -896,6 +1442,16 @@ msgstr "İşaretliyse, yeni mesajlar dikkatinize sunulacak."
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "İşaretliyse, bazı mesajlar gönderi hatası içermektedir."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
+msgid "In Doubt"
+msgstr "Şüpheli"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_calibration__result__pass
+msgid "In Tolerance"
+msgstr "Tolerans İçinde"
 
 #. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection__inspection_type__incoming
@@ -931,6 +1487,7 @@ msgstr "Aylık kontrol edilen lot"
 #. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__inspection_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__inspection_id
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 msgid "Inspection"
 msgstr "Kontrol"
 
@@ -986,9 +1543,41 @@ msgid "Inspections"
 msgstr "Kontroller"
 
 #. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__suspect_inspection_ids
+msgid "Inspections in Doubt"
+msgstr "Şüpheli Kontroller"
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_form_aero
 msgid "Installed In"
 msgstr "Takıldığı Ürün"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__equipment_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__equipment_id
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_search
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_measuring_instrument_search
+msgid "Instrument"
+msgstr "Cihaz"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "Instrument / Calibration"
+msgstr "Cihaz / Kalibrasyon"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/dashboard.py:0
+msgid "Instruments to Calibrate"
+msgstr "Kalibrasyonu Gereken Cihaz"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__aero_origin_change_ids
+msgid "Introduced By"
+msgstr "Yayımlayan Değişiklik"
 
 #. module: aero_quality
 #: model:ir.model,name:aero_quality.model_stock_location
@@ -996,6 +1585,8 @@ msgid "Inventory Locations"
 msgstr "Stok Konumları"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_is_follower
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_is_follower
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_is_follower
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_is_follower
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_is_follower
@@ -1003,6 +1594,24 @@ msgid "Is Follower"
 msgstr "Takipçi mi"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__description
+msgid "Justification"
+msgstr "Gerekçe"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__partner_id
+msgid "Laboratory"
+msgstr "Laboratuvar"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_maintenance_equipment__aero_calibration_id
+msgid "Last Calibration"
+msgstr "Son Kalibrasyon"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__write_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__write_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__write_uid
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__write_uid
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__write_uid
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__write_uid
@@ -1013,6 +1622,9 @@ msgid "Last Updated by"
 msgstr "Son Güncelleyen"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__write_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__write_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__write_date
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__write_date
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__write_date
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__write_date
@@ -1035,6 +1647,16 @@ msgid "Local Content (%)"
 msgstr "Yerli Katkı (%)"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__local_rate_after
+msgid "Local Content After (%)"
+msgstr "Yeni Yerli Katkı (%)"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__local_rate_before
+msgid "Local Content Before (%)"
+msgstr "Mevcut Yerli Katkı (%)"
+
+#. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__aero_local_rate
 msgid "Local Content Indicator (%)"
 msgstr "Yerli Katkı Göstergesi (%)"
@@ -1046,10 +1668,11 @@ msgid "Local content must be between 0 and 100."
 msgstr "Yerli katkı 0 ile 100 arasında olmalıdır."
 
 #. module: aero_quality
-#. odoo-javascript
-#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
-msgid "Lot"
-msgstr "Lot"
+#. odoo-python
+#: code:addons/aero_quality/models/stock_lot.py:0
+msgid "Lot %s has an open nonconformance report. It must be decided first."
+msgstr ""
+"%s lotunun açık bir uygunsuzluk raporu var. Önce onun kararı verilmelidir."
 
 #. module: aero_quality
 #. odoo-python
@@ -1058,7 +1681,14 @@ msgid "Lot %s is no longer in stock."
 msgstr "%s lotu artık stokta değil."
 
 #. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Lot / Revision"
+msgstr "Lot / Revizyon"
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 msgid "Lot / Serial"
 msgstr "Lot / Seri"
 
@@ -1079,6 +1709,11 @@ msgid ""
 "Lots without quality approval can only be moved to quarantine locations."
 msgstr ""
 "Kalite onayı olmayan lotlar yalnızca karantina konumlarına taşınabilir."
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "Bakım Ekipmanı"
 
 #. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__severity__major
@@ -1104,6 +1739,16 @@ msgid "Material Cost"
 msgstr "Malzeme Maliyeti"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__cost_after
+msgid "Material Cost After"
+msgstr "Yeni Malzeme Maliyeti"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__cost_before
+msgid "Material Cost Before"
+msgstr "Mevcut Malzeme Maliyeti"
+
+#. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__value_max
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__value_max
 msgid "Maximum"
@@ -1121,6 +1766,19 @@ msgid "Measurement"
 msgstr "Ölçüm"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_maintenance_equipment__aero_measuring
+msgid "Measuring Instrument"
+msgstr "Ölçüm Cihazı"
+
+#. module: aero_quality
+#: model:ir.actions.act_window,name:aero_quality.action_measuring_instrument
+#: model:ir.ui.menu,name:aero_quality.menu_aero_instrument
+msgid "Measuring Instruments"
+msgstr "Ölçüm Cihazları"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_has_error
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_has_error
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_has_error
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_has_error
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_has_error
@@ -1128,6 +1786,8 @@ msgid "Message Delivery error"
 msgstr "Mesaj Teslim hatası"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_ids
@@ -1151,6 +1811,13 @@ msgid "Month"
 msgstr "Ay"
 
 #. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__open_order_policy__update
+msgid "Move to the new revision if not started"
+msgstr "Başlamadıysa yeni revizyona geçsin"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__my_activity_date_deadline
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__my_activity_date_deadline
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__my_activity_date_deadline
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__my_activity_date_deadline
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__my_activity_date_deadline
@@ -1163,6 +1830,11 @@ msgid "My Reports"
 msgstr "Benim Raporlarım"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_search
+msgid "My Requests"
+msgstr "Taleplerim"
+
+#. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__certificate_type__nadcap
 msgid "Nadcap"
 msgstr "Nadcap"
@@ -1173,6 +1845,19 @@ msgid "Name"
 msgstr "Adı"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_maintenance_equipment__aero_measuring
+msgid "Needs a valid calibration before it can be used in an inspection."
+msgstr "Kontrolde kullanılabilmesi için geçerli kalibrasyonu olmalıdır."
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__new_bom_id
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "New Revision"
+msgstr "Yeni Revizyon"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__activity_date_deadline
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__activity_date_deadline
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_date_deadline
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_date_deadline
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_date_deadline
@@ -1180,6 +1865,8 @@ msgid "Next Activity Deadline"
 msgstr "Sonraki Aktivite Son Tarihi"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__activity_summary
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__activity_summary
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_summary
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_summary
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_summary
@@ -1187,6 +1874,8 @@ msgid "Next Activity Summary"
 msgstr "Sonraki Aktivite Özeti"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__activity_type_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__activity_type_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_type_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_type_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_type_id
@@ -1205,9 +1894,19 @@ msgid "No incoming inspection was completed in this period."
 msgstr "Bu dönemde tamamlanan giriş kontrolü yok."
 
 #. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_engineering_change
+msgid "No open engineering change"
+msgstr "Açık mühendislik değişikliği yok"
+
+#. module: aero_quality
 #: model_terms:ir.actions.act_window,help:aero_quality.action_nonconformance
 msgid "No open nonconformance"
 msgstr "Açık uygunsuzluk yok"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "No."
+msgstr "No"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
@@ -1234,6 +1933,17 @@ msgid "Nonconformances"
 msgstr "Uygunsuzluklar"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "None"
+msgstr "Yok"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "None of these lots is still in stock and released."
+msgstr "Bu lotların hiçbiri artık stokta ve serbest durumda değil."
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
 msgid "None. Every component was consumed as planned."
 msgstr "Yok. Bütün parçalar planlandığı gibi kullanıldı."
@@ -1242,6 +1952,12 @@ msgstr "Yok. Bütün parçalar planlandığı gibi kullanıldı."
 #: model:ir.model.fields.selection,name:aero_quality.selection__res_partner__aero_approval_state__not_approved
 msgid "Not Approved"
 msgstr "Onaysız"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__maintenance_equipment__aero_calibration_state__none
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_measuring_instrument_search
+msgid "Not Calibrated"
+msgstr "Kalibrasyonsuz"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
@@ -1282,6 +1998,8 @@ msgid "Nothing to inspect"
 msgstr "Kontrol bekleyen lot yok"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_needaction_counter
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_needaction_counter
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_needaction_counter
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_needaction_counter
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_needaction_counter
@@ -1289,6 +2007,8 @@ msgid "Number of Actions"
 msgstr "Aksiyon Sayısı"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_has_error_counter
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_has_error_counter
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_has_error_counter
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_has_error_counter
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_has_error_counter
@@ -1296,6 +2016,8 @@ msgid "Number of errors"
 msgstr "Hata adedi"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__message_needaction_counter
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__message_needaction_counter
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_needaction_counter
 #: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__message_needaction_counter
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__message_needaction_counter
@@ -1303,6 +2025,8 @@ msgid "Number of messages requiring action"
 msgstr "İşlem gerektiren mesaj sayısı"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__message_has_error_counter
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__message_has_error_counter
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_has_error_counter
 #: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__message_has_error_counter
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__message_has_error_counter
@@ -1326,9 +2050,30 @@ msgstr "Yerinde Denetim"
 
 #. module: aero_quality
 #. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "Only a draft engineering change can be deleted."
+msgstr "Yalnızca taslak mühendislik değişikliği silinebilir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "Only a manufacturing administrator can revise a product."
+msgstr ""
+"Yalnızca üretim yöneticisi yetkisi olanlar ürün revizyonu hazırlayabilir."
+
+#. module: aero_quality
+#. odoo-python
 #: code:addons/aero_quality/models/inspection.py:0
 msgid "Only a quality manager can change the acceptance criteria."
 msgstr "Kabul ölçütlerini yalnızca kalite yöneticisi değiştirebilir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/product_template.py:0
+msgid ""
+"Only a quality manager can change the quality classification of a product."
+msgstr ""
+"Ürünün kalite sınıflandırmasını yalnızca kalite yöneticisi değiştirebilir."
 
 #. module: aero_quality
 #. odoo-python
@@ -1338,9 +2083,33 @@ msgstr "Uygunsuzluk kararını yalnızca kalite yöneticisi verebilir."
 
 #. module: aero_quality
 #. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "Only a quality manager can decide on an engineering change."
+msgstr "Mühendislik değişikliğine yalnızca kalite yöneticisi karar verebilir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "Only a quality manager can recall accepted lots."
+msgstr "Kabul edilmiş lotları yalnızca kalite yöneticisi geri çekebilir."
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_measuring_instrument
+msgid ""
+"Only instruments with a valid calibration can be used in an inspection."
+msgstr "Kontrolde yalnızca kalibrasyonu geçerli cihazlar kullanılabilir."
+
+#. module: aero_quality
+#. odoo-python
 #: code:addons/aero_quality/models/inspection.py:0
 msgid "Only quality staff can complete an inspection."
 msgstr "Kontrolü yalnızca kalite personeli tamamlayabilir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+msgid "Only quality staff can confirm a calibration."
+msgstr "Kalibrasyonu yalnızca kalite personeli onaylayabilir."
 
 #. module: aero_quality
 #. odoo-python
@@ -1349,9 +2118,23 @@ msgid "Only quality staff can request an inspection."
 msgstr "Kontrolü yalnızca kalite personeli başlatabilir."
 
 #. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+msgid "Only quality staff can send a nonconformance to review."
+msgstr "Uygunsuzluğu yalnızca kalite personeli incelemeye alabilir."
+
+#. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__state__open
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_search
 msgid "Open"
 msgstr "Açık"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__open_order_policy
+msgid "Open Manufacturing Orders"
+msgstr "Açık Üretim Emirleri"
 
 #. module: aero_quality
 #. odoo-python
@@ -1360,6 +2143,26 @@ msgid "Open Nonconformances"
 msgstr "Açık Uygunsuzluk"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__open_order_count
+msgid "Open Order Count"
+msgstr "Açık Emir Sayısı"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "Open Orders"
+msgstr "Açık Emir"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid ""
+"Open the new revision, change its components, then submit. The differences and their effect on\n"
+"                        the cost are calculated on submission."
+msgstr ""
+"Yeni revizyonu açın, bileşenlerini değiştirin, sonra onaya gönderin. Farklar"
+" ve maliyete etkisi gönderim sırasında hesaplanır."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_list
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_list
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_list
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
@@ -1372,11 +2175,33 @@ msgid "Origin"
 msgstr "Kaynak"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__nonconformance_id
+msgid "Originating Nonconformance"
+msgstr "Kaynak Uygunsuzluk"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__maintenance_equipment__aero_calibration_state__out_of_tolerance
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_search
+msgid "Out of Tolerance"
+msgstr "Tolerans Dışı"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_calibration__result__adjusted
+msgid "Out of Tolerance, Adjusted"
+msgstr "Tolerans Dışı, Ayarlandı"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_calibration__result__fail
+msgid "Out of Tolerance, Out of Service"
+msgstr "Tolerans Dışı, Hizmet Dışı"
+
+#. module: aero_quality
 #: model:ir.ui.menu,name:aero_quality.menu_aero_dashboard
 msgid "Overview"
 msgstr "Genel Bakış"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
 msgid "Part"
@@ -1389,6 +2214,11 @@ msgstr "Parça"
 #: model:ir.model.fields,field_description:aero_quality.field_product_template__aero_part_class
 msgid "Part Class"
 msgstr "Parça Sınıfı"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__reason__obsolescence
+msgid "Part No Longer Available"
+msgstr "Parça Artık Temin Edilemiyor"
 
 #. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_line__result__pass
@@ -1426,18 +2256,26 @@ msgid "Planned"
 msgstr "Planlanan"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__previous_id
+msgid "Previous Calibration"
+msgstr "Önceki Kalibrasyon"
+
+#. module: aero_quality
 #. odoo-javascript
 #: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
 #: model:ir.model,name:aero_quality.model_product_template
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__product_tmpl_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__product_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__product_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__product_id
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_search
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
 msgid "Product"
 msgstr "Ürün"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__categ_id
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
 msgid "Product Category"
 msgstr "Ürün Kategorisi"
@@ -1448,9 +2286,19 @@ msgid "Product Moves (Stock Move Line)"
 msgstr "Ürün Harketleri (Stok Hareket Satırları)"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection_template_line__equipment_id
+msgid "Proposed on every inspection, where another one can be chosen."
+msgstr "Her kontrolde önerilir, orada başka bir cihaz seçilebilir."
+
+#. module: aero_quality
 #: model:ir.model,name:aero_quality.model_purchase_order
 msgid "Purchase Order"
 msgstr "Satınalma Siparişi"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Satınalma Sipariş Satırı"
 
 #. module: aero_quality
 #: model:ir.model.fields,help:aero_quality.field_product_product__aero_export_controlled
@@ -1489,6 +2337,7 @@ msgstr "Kalite Kontrol Maddesi"
 #. module: aero_quality
 #: model:res.groups,name:aero_quality.group_aero_quality_manager
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 msgid "Quality Manager"
 msgstr "Kalite Yöneticisi"
 
@@ -1510,8 +2359,14 @@ msgstr "Kalite Durumu"
 #. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__quantity
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 msgid "Quantity"
 msgstr "Miktar"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change_line__kind__changed
+msgid "Quantity Changed"
+msgstr "Miktar Değişti"
 
 #. module: aero_quality
 #: model:ir.model,name:aero_quality.model_stock_quant
@@ -1540,6 +2395,7 @@ msgstr ""
 " ürün ağacında hesaplanır."
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
 msgid "Re-inspection"
 msgstr "Tekrar Kontrol"
@@ -1550,9 +2406,28 @@ msgid "Re-inspection After"
 msgstr "Tekrar Kontrolün Nedeni"
 
 #. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/equipment.py:0
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__reinspection_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__reinspection_ids
 msgid "Re-inspections"
 msgstr "Tekrar Kontroller"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__reason
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_search
+msgid "Reason"
+msgstr "Neden"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
+msgid "Recall Lots in Stock"
+msgstr "Stoktaki Lotları Geri Çek"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__origin_calibration_id
+msgid "Recalled By Calibration"
+msgstr "Geri Çeken Kalibrasyon"
 
 #. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__picking_id
@@ -1560,18 +2435,32 @@ msgid "Receipt"
 msgstr "Mal Kabul"
 
 #. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_calibration
+msgid "Record a calibration"
+msgstr "Kalibrasyon kaydedin"
+
+#. module: aero_quality
 #. odoo-javascript
 #: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__name
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__name
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__name
 msgid "Reference"
 msgstr "Referans"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "Reject"
+msgstr "Reddet"
+
+#. module: aero_quality
 #. odoo-javascript
 #: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__state__rejected
 #: model:ir.model.fields.selection,name:aero_quality.selection__stock_lot__aero_quality_state__rejected
 #: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_search_aero
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
 msgid "Rejected"
 msgstr "Ret"
 
@@ -1597,9 +2486,23 @@ msgid "Released"
 msgstr "Serbest"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
+msgid ""
+"Released lots that are still in stock go back to quarantine for a new "
+"inspection. Continue?"
+msgstr ""
+"Hâlâ stokta olan serbest lotlar yeni kontrol için karantinaya alınır. Devam "
+"edilsin mi?"
+
+#. module: aero_quality
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__responsible_id
 msgid "Reminded before the approval expires."
 msgstr "Onayın süresi dolmadan hatırlatma alır."
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change_line__kind__removed
+msgid "Removed"
+msgstr "Çıkarıldı"
 
 #. module: aero_quality
 #. odoo-python
@@ -1613,12 +2516,25 @@ msgid "Request Inspection"
 msgstr "Kontrol İste"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__requester_id
+msgid "Requested By"
+msgstr "Talep Eden"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__requirement
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "Requirement"
+msgstr "Gereklilik"
+
+#. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__responsible_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__responsible_id
 msgid "Responsible"
 msgstr "Sorumlu"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__activity_user_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__activity_user_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_user_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_user_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_user_id
@@ -1628,6 +2544,8 @@ msgstr "Sorumlu Kullanıcı"
 #. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__result
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_search
 msgid "Result"
 msgstr "Sonuç"
 
@@ -1635,6 +2553,16 @@ msgstr "Sonuç"
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__disposition__return
 msgid "Return to Supplier"
 msgstr "Tedarikçiye İade"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
+msgid "Revision"
+msgstr "Revizyon"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__aero_locked
+msgid "Revision Locked"
+msgstr "Revizyon Kilitli"
 
 #. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__disposition__rework
@@ -1648,6 +2576,8 @@ msgid "Root Cause"
 msgstr "Kök Neden"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__message_has_sms_error
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__message_has_sms_error
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_has_sms_error
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_has_sms_error
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_has_sms_error
@@ -1671,6 +2601,11 @@ msgstr "Hurda"
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__scrap_ids
 msgid "Scrap Orders"
 msgstr "Hurda Kayıtları"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "Send Back"
+msgstr "Geri Gönder"
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
@@ -1703,15 +2638,20 @@ msgstr "Standart"
 #. module: aero_quality
 #. odoo-javascript
 #: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__state
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__state
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__state
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__state
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__state
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_search
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
 msgid "Status"
 msgstr "Durum"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__activity_state
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__activity_state
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__activity_state
 #: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__activity_state
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__activity_state
@@ -1732,11 +2672,17 @@ msgid "Stock Move"
 msgstr "Stok Hareketi"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "Submit for Approval"
+msgstr "Onaya Gönder"
+
+#. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__partner_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__partner_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__partner_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__partner_id
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_first_article_document
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
@@ -1772,6 +2718,11 @@ msgid "Supply"
 msgstr "Tedarik"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__suspect_inspection_count
+msgid "Suspect Inspection Count"
+msgstr "Şüpheli Kontrol Sayısı"
+
+#. module: aero_quality
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__suspended
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__state__suspended
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
@@ -1785,10 +2736,68 @@ msgid "Template"
 msgstr "Plan"
 
 #. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_engineering_change
+msgid ""
+"The bill of materials of a critical product is locked once something was built with it.\n"
+"            An engineering change replaces it by a new revision, after an approval."
+msgstr ""
+"Kritik ürünün ürün ağacı, onunla ilk üretim yapıldığında kilitlenir. "
+"Mühendislik değişikliği, onaydan sonra yerine yeni bir revizyon koyar."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
+msgid "The calibration can no longer be changed afterwards. Continue?"
+msgstr "Onaydan sonra kalibrasyon kaydı değiştirilemez. Devam edilsin mi?"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "The calibration is recorded when the inspection is completed."
+msgstr ""
+"Kalibrasyon bilgisi, kontrol tamamlanırken sistem tarafından kaydedilir."
+
+#. module: aero_quality
+#: model:ir.model.constraint,message:aero_quality.constraint_aero_calibration_dates_ordered
+msgid "The calibration must stay valid for at least one day."
+msgstr "Kalibrasyon en az bir gün geçerli olmalıdır."
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection_line__calibration_id
+msgid "The calibration that was valid when the inspection was completed."
+msgstr "Kontrol tamamlandığında geçerli olan kalibrasyon."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "The change is closed and the new revision is never used. Continue?"
+msgstr ""
+"Değişiklik kapatılır ve yeni revizyon hiç kullanılmaz. Devam edilsin mi?"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection_template_line__requires_instrument
+msgid ""
+"The check only counts when it names an instrument with a valid calibration."
+msgstr ""
+"Ölçüm, ancak kalibrasyonu geçerli bir cihaz seçildiyse geçerli sayılır."
+
+#. module: aero_quality
 #. odoo-python
 #: code:addons/aero_quality/models/inspection.py:0
 msgid "The checks of a completed inspection cannot be changed."
 msgstr "Tamamlanmış bir kontrolün maddeleri değiştirilemez."
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__result
+msgid ""
+"The condition in which the laboratory received the instrument, before any "
+"adjustment."
+msgstr "Laboratuvarın cihazı, ayar yapılmadan önce bulduğu durum."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "The current revision cannot change once the new one has been created."
+msgstr ""
+"Yeni revizyon oluşturulduktan sonra mevcut revizyon alanı değiştirilemez."
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
@@ -1801,6 +2810,16 @@ msgstr "Karar hemen stokta uygulanır ve rapor kilitlenir. Devam edilsin mi?"
 #: model:ir.model.constraint,message:aero_quality.constraint_aero_supplier_approval_dates_ordered
 msgid "The end date cannot be before the start date."
 msgstr "Bitiş tarihi başlangıç tarihinden önce olamaz."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
+msgid ""
+"The instrument was out of tolerance: the lots accepted with it since its previous calibration are\n"
+"                        in doubt. The buttons above list the inspections, and the products that contain those lots."
+msgstr ""
+"Cihaz tolerans dışı bulundu: önceki kalibrasyondan bu yana onunla kabul "
+"edilen lotlar şüpheli. Yukarıdaki düğmeler bu kontrolleri ve bu lotları "
+"içeren ürünleri listeler."
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_form_aero
@@ -1821,9 +2840,28 @@ msgstr "Üst sınır alt sınırdan küçük olamaz."
 
 #. module: aero_quality
 #. odoo-python
+#: code:addons/aero_quality/models/engineering_change.py:0
+msgid "The new revision is created from the change itself."
+msgstr "Yeni revizyon, değişiklik kaydının içinden oluşturulur."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "The new revision replaces the current one right away. Continue?"
+msgstr ""
+"Yeni revizyon, mevcut revizyonun yerine hemen geçer. Devam edilsin mi?"
+
+#. module: aero_quality
+#. odoo-python
 #: code:addons/aero_quality/models/stock_lot.py:0
 msgid "The quality status cannot be set by hand. Use a quality inspection."
 msgstr "Kalite durumu elle değiştirilemez. Kalite kontrol kaydı kullanın."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid ""
+"The result of a check follows from its finding, it cannot be set by hand."
+msgstr "Kontrol sonucu bulgudan hesaplanır, elle girilemez."
 
 #. module: aero_quality
 #. odoo-python
@@ -1837,9 +2875,30 @@ msgid "There is no completed manufacturing order for this serial number."
 msgstr "Bu seri numarası için tamamlanmış üretim emri yok."
 
 #. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/audit_mixin.py:0
+msgid ""
+"These fields are filled in by the workflow and cannot be changed by hand: %s"
+msgstr "Bu alanları iş akışı doldurur, elle değiştirilemez: %s"
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
 msgid "This lot is already installed in"
 msgstr "Bu lot şu anda"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.mrp_bom_form_aero
+msgid ""
+"This revision is released, its components cannot be changed any more.\n"
+"                    Use an engineering change to replace it."
+msgstr ""
+"Bu revizyon yayımlanmış, bileşenleri artık değiştirilemez. Yerine yenisini "
+"koymak için mühendislik değişikliği açın."
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__title
+msgid "Title"
+msgstr "Başlık"
 
 #. module: aero_quality
 #. odoo-python
@@ -1863,6 +2922,8 @@ msgid "Type"
 msgstr "Tür"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__activity_exception_decoration
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__activity_exception_decoration
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__activity_exception_decoration
 #: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__activity_exception_decoration
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__activity_exception_decoration
@@ -1870,11 +2931,14 @@ msgid "Type of the exception activity on record."
 msgstr "Kayıtlardaki istisna etkinliğinin türü."
 
 #. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_engineering_change__state__review
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__state__review
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_search
 msgid "Under Review"
 msgstr "İncelemede"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change_line__uom_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__uom_id
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__unit
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__unit
@@ -1887,7 +2951,13 @@ msgid "Use As Is (Concession)"
 msgstr "Olduğu Gibi Kullan (Sapma İzni)"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__equipment_id
+msgid "Usual Instrument"
+msgstr "Önerilen Cihaz"
+
+#. module: aero_quality
 #: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__state__valid
+#: model:ir.model.fields.selection,name:aero_quality.selection__maintenance_equipment__aero_calibration_state__valid
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_search
 msgid "Valid"
 msgstr "Geçerli"
@@ -1898,6 +2968,7 @@ msgid "Valid From"
 msgstr "Geçerlilik Başlangıcı"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__date_due
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__date_to
 msgid "Valid To"
 msgstr "Geçerlilik Bitişi"
@@ -1925,6 +2996,8 @@ msgid "Waiting the longest"
 msgstr "En uzun süredir bekleyenler"
 
 #. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_calibration__website_message_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_engineering_change__website_message_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__website_message_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__website_message_ids
 #: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__website_message_ids
@@ -1932,6 +3005,8 @@ msgid "Website Messages"
 msgstr "Websitesi Mesajları"
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_calibration__website_message_ids
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__website_message_ids
 #: model:ir.model.fields,help:aero_quality.field_aero_inspection__website_message_ids
 #: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__website_message_ids
 #: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__website_message_ids
@@ -1948,6 +3023,21 @@ msgstr ""
 "değildir, bu nedenle resmî yerli katkı hesabının yerini tutmaz."
 
 #. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_engineering_change__open_order_policy
+msgid ""
+"What happens on approval to the confirmed orders. Draft orders always move "
+"to the new revision, orders in progress always finish on the current one."
+msgstr ""
+"Onay anında, onaylanmış üretim emirlerine ne olacağı. Taslak emirler her "
+"zaman yeni revizyona geçer, başlamış emirler her zaman mevcut revizyonla "
+"tamamlanır."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "What is the problem, and how does the new revision solve it?"
+msgstr "Sorun nedir, yeni revizyon bunu nasıl çözüyor?"
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
 msgid "What is wrong, and against which requirement?"
 msgstr "Sorun ne, hangi gerekliliğe aykırı?"
@@ -1956,6 +3046,14 @@ msgstr "Sorun ne, hangi gerekliliğe aykırı?"
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
 msgid "What prevents it from happening again?"
 msgstr "Tekrarlanmasını ne önleyecek?"
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_calibration
+msgid ""
+"When the instrument turns out to be out of tolerance, the lots accepted with"
+" it are listed right away."
+msgstr ""
+"Cihaz tolerans dışı çıkarsa onunla kabul edilmiş lotlar hemen listelenir."
 
 #. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
@@ -1974,6 +3072,16 @@ msgid "e.g. Carbon prepreg, incoming"
 msgstr "ör. Karbon prepreg girişi"
 
 #. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_calibration_form
+msgid "e.g. Reads 0.04 mm too low between 10 and 25 mm"
+msgstr "ör. 10-25 mm arasında 0,04 mm düşük okuyor"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_engineering_change_form
+msgid "e.g. Reinforce the wing root joint"
+msgstr "ör. Kanat kök bağlantısının güçlendirilmesi"
+
+#. module: aero_quality
 #: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
 msgid ""
 "manufactured\n"
@@ -1990,4 +3098,3 @@ msgstr "object.name.replace('/', '-')"
 #: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
 msgid "on"
 msgstr "–"
-

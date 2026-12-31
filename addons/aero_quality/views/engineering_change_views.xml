@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_engineering_change_list" model="ir.ui.view">
+        <field name="name">aero.engineering.change.list</field>
+        <field name="model">aero.engineering.change</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'rejected'">
+                <field name="name" decoration-bf="1"/>
+                <field name="title"/>
+                <field name="product_tmpl_id"/>
+                <field name="bom_id" optional="hide"/>
+                <field name="new_bom_id" optional="show"/>
+                <field name="reason" optional="hide"/>
+                <field name="requester_id" widget="many2one_avatar_user"/>
+                <field name="create_date" string="Opened On" widget="date" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'"
+                       decoration-info="state == 'draft'" decoration-warning="state == 'review'"
+                       decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_engineering_change_form" model="ir.ui.view">
+        <field name="name">aero.engineering.change.form</field>
+        <field name="model">aero.engineering.change</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_revision" type="object" string="Create New Revision" class="btn-primary"
+                            invisible="state != 'draft' or new_bom_id" groups="mrp.group_mrp_manager"/>
+                    <button name="action_submit" type="object" string="Submit for Approval" class="btn-primary"
+                            invisible="state != 'draft' or not new_bom_id" groups="mrp.group_mrp_manager"/>
+                    <button name="action_approve" type="object" string="Approve and Release" class="btn-primary"
+                            invisible="state != 'review'" groups="aero_quality.group_aero_quality_manager"
+                            confirm="The new revision replaces the current one right away. Continue?"/>
+                    <button name="action_send_back" type="object" string="Send Back"
+                            invisible="state != 'review'" groups="aero_quality.group_aero_quality_manager"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state != 'review'" groups="aero_quality.group_aero_quality_manager"
+                            confirm="The change is closed and the new revision is never used. Continue?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,review,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_revision" type="object" class="oe_stat_button" icon="fa-flask"
+                                string="New Revision" invisible="not new_bom_id"/>
+                        <button name="action_open_orders" type="object" class="oe_stat_button" icon="fa-wrench"
+                                invisible="open_order_count == 0">
+                            <field name="open_order_count" widget="statinfo" string="Open Orders"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="state != 'rejected'"/>
+                    <div class="oe_title">
+                        <span class="o_form_label"><field name="name"/></span>
+                        <h1><field name="title" readonly="state != 'draft'" placeholder="e.g. Reinforce the wing root joint"/></h1>
+                    </div>
+                    <group>
+                        <group string="Change">
+                            <field name="bom_id" readonly="new_bom_id" options="{'no_create': True}"/>
+                            <field name="new_bom_id" invisible="not new_bom_id"/>
+                            <field name="reason" readonly="state != 'draft'"/>
+                            <field name="nonconformance_id" readonly="state != 'draft'"
+                                   invisible="reason != 'nonconformance' and not nonconformance_id" options="{'no_create': True}"/>
+                            <field name="open_order_policy" readonly="state != 'draft'" widget="radio"/>
+                        </group>
+                        <group string="Decision">
+                            <field name="requester_id" widget="many2one_avatar_user"/>
+                            <field name="decided_by_id" invisible="not decided_by_id" widget="many2one_avatar_user"/>
+                            <field name="decided_date" invisible="not decided_by_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" readonly="state != 'draft'" placeholder="What is the problem, and how does the new revision solve it?"/>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="state != 'draft' or not new_bom_id">
+                        Open the new revision, change its components, then submit. The differences and their effect on
+                        the cost are calculated on submission.
+                    </div>
+                    <notebook invisible="not line_ids">
+                        <page string="Differences" name="differences">
+                            <field name="line_ids">
+                                <list decoration-success="kind == 'added'" decoration-danger="kind == 'removed'">
+                                    <field name="product_id"/>
+                                    <field name="kind"/>
+                                    <field name="quantity_before"/>
+                                    <field name="quantity_after"/>
+                                    <field name="uom_id" groups="uom.group_uom"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group>
+                                    <field name="cost_before"/>
+                                    <field name="cost_after"/>
+                                    <field name="cost_change" decoration-danger="cost_change &gt; 0" decoration-success="cost_change &lt; 0"/>
+                                </group>
+                                <group>
+                                    <field name="local_rate_before"/>
+                                    <field name="local_rate_after"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_engineering_change_search" model="ir.ui.view">
+        <field name="name">aero.engineering.change.search</field>
+        <field name="model">aero.engineering.change</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('title', 'ilike', self)]"/>
+                <field name="product_tmpl_id"/>
+                <field name="line_ids" string="Component" filter_domain="[('line_ids.product_id', 'ilike', self)]"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'review'))]"/>
+                <filter name="review" string="Under Review" domain="[('state', '=', 'review')]"/>
+                <filter name="mine" string="My Requests" domain="[('requester_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_reason" string="Reason" context="{'group_by': 'reason'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_engineering_change" model="ir.actions.act_window">
+        <field name="name">Engineering Changes</field>
+        <field name="res_model">aero.engineering.change</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No open engineering change</p>
+            <p>The bill of materials of a critical product is locked once something was built with it.
+            An engineering change replaces it by a new revision, after an approval.</p>
+        </field>
+    </record>
+</odoo>

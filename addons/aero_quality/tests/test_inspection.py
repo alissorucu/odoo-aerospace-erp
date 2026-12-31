@@ -91,6 +91,10 @@ class TestInspection(AeroCommon):
                 {"name": "X", "product_id": self.prepreg.id, "aero_quality_state": "released"}
             )
         with self.assertRaises(AccessError):
+            self.env["stock.lot"].with_user(self.storekeeper).with_context(
+                default_aero_quality_state="released"
+            ).create({"name": "Y", "product_id": self.prepreg.id})
+        with self.assertRaises(AccessError):
             lot.aero_inspection_ids.with_user(self.manager).state = "passed"
 
     def test_completed_inspection_is_locked(self):
@@ -146,3 +150,43 @@ class TestInspection(AeroCommon):
         for kpi in data["kpis"]:
             self.assertEqual(kpi["value"], self.env[kpi["model"]].search_count(kpi["domain"]))
         self.assertTrue(data["worklist"])
+
+    def test_lot_received_twice_waits_for_both_inspections(self):
+        """R5: one passed inspection does not release units that nobody has looked at."""
+        _receipt, lot = self._receive("L-1")
+        self._receive("L-1")
+        first, second = lot.aero_inspection_ids.sorted("id").with_user(self.inspector)
+        self._fill(first)
+        first.action_pass()
+        self.assertEqual(lot.aero_quality_state, "quarantine")
+        self._fill(second)
+        second.action_pass()
+        self.assertEqual(lot.aero_quality_state, "released")
+
+    def test_inspection_does_not_lift_a_nonconformance(self):
+        """R6: an open nonconformance keeps the lot rejected, whatever an inspection says."""
+        _receipt, lot = self._receive("L-1")
+        self.env["aero.nonconformance"].with_user(self.inspector).create(
+            {"product_id": self.prepreg.id, "lot_id": lot.id, "description": "Damaged roll"}
+        )
+        self._inspect(lot)
+        self.assertEqual(lot.aero_quality_state, "rejected")
+        with self.assertRaisesRegex(UserError, "open nonconformance"):
+            lot.with_user(self.inspector).action_aero_request_inspection()
+
+    def test_evidence_cannot_be_supplied_by_hand(self):
+        """R5: a result, another lot or a ready-made inspection are refused, from the API too."""
+        _receipt, lots = self._receive("L-1", "L-2")
+        inspection = lots[0].aero_inspection_ids.with_user(self.inspector)
+        line = inspection.line_ids[1]
+        line.write({"measured_value": 41, "is_measured": True})
+        with self.assertRaises(AccessError):
+            line.result = "pass"
+        self.assertEqual(line.result, "fail")
+        for vals in ({"lot_id": lots[1].id}, {"inspection_type": "final"}):
+            with self.assertRaises(AccessError):
+                inspection.write(vals)
+        with self.assertRaises(AccessError):
+            self.env["aero.inspection"].with_user(self.manager).create(
+                {"product_id": self.prepreg.id, "lot_id": lots[1].id, "inspection_type": "final"}
+            )

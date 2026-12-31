@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_first_article" model="ir.actions.report">
+        <field name="name">First Article Inspection Report</field>
+        <field name="model">aero.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">aero_quality.report_first_article</field>
+        <field name="report_file">aero_quality.report_first_article</field>
+        <field name="print_report_name">'First Article - %s' % object.lot_id.name</field>
+    </record>
+
+    <template id="report_first_article_document">
+        <t t-call="web.external_layout">
+            <t t-set="lot" t-value="o.lot_id"/>
+            <t t-set="record" t-value="lot._aero_as_built()"/>
+            <t t-set="bom" t-value="o.production_id.bom_id"/>
+            <t t-set="change" t-value="bom.aero_origin_change_ids.filtered(lambda c: c.state == 'approved')[:1]"/>
+            <div class="page">
+                <h2>First Article Inspection Report</h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <div><strong>Product:</strong> <span t-field="o.product_id.display_name"/></div>
+                        <div><strong>Revision:</strong> <span t-out="bom.code or '-'"/></div>
+                        <div><strong>Serial Number:</strong> <span t-field="lot.name"/></div>
+                    </div>
+                    <div class="col-6">
+                        <div><strong>Inspection:</strong> <span t-field="o.name"/></div>
+                        <div><strong>Manufacturing Order:</strong> <span t-field="o.production_id.name"/></div>
+                        <div>
+                            <strong>Reason:</strong>
+                            <t t-if="change"><span t-out="change.name"/>, <span t-out="change.title"/></t>
+                            <t t-else="">First production of the part</t>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>1. Part Number Accountability</h4>
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Part</th><th>Revision</th><th>Lot / Serial</th><th class="text-end">Quantity</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="[row for row in record['rows'] if row['level'] == 1]" t-as="row">
+                            <td><span t-out="row['product'].display_name"/></td>
+                            <td><span t-out="row['revision'] or '-'"/></td>
+                            <td><span t-out="row['lot'].name or '-'"/></td>
+                            <td class="text-end text-nowrap"><t t-out="lot._aero_format_number(row['quantity'])"/> <t t-out="row['uom'].name"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>2. Materials and Purchased Parts</h4>
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Part</th><th>Lot / Serial</th><th>Supplier</th><th>Certificate of Conformity</th><th>Inspection</th></tr>
+                    </thead>
+                    <tbody>
+                        <!-- One row per lot, however many sub-assemblies it went into. -->
+                        <t t-set="materials" t-value="{(row['product'].default_code or '', row['lot'].name or ''): row for row in record['rows'] if not row['revision']}"/>
+                        <tr t-foreach="sorted(materials)" t-as="key">
+                            <t t-set="row" t-value="materials[key]"/>
+                            <td><span t-out="row['product'].display_name"/></td>
+                            <td class="text-nowrap"><span t-out="row['lot'].name or '-'"/></td>
+                            <td><span t-out="row['supplier'].name or '-'"/></td>
+                            <td><span t-out="row['inspection'].coc_number or '-'"/></td>
+                            <td class="text-nowrap"><span t-out="row['inspection'].name or '-'"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>3. Characteristics</h4>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>No.</th><th>Characteristic</th><th class="text-end">Requirement</th>
+                            <th class="text-end">Result</th><th>Instrument / Calibration</th><th>Conforms</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.line_ids" t-as="line">
+                            <td><t t-out="line_index + 1"/></td>
+                            <td><span t-field="line.name"/></td>
+                            <t t-call="aero_quality.report_check_result"/>
+                            <td><span t-field="line.result"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    <strong>Nonconformance:</strong>
+                    <t t-if="o.nonconformance_ids" t-out="', '.join(o.nonconformance_ids.mapped('name'))"/>
+                    <t t-else="">None</t>
+                </p>
+                <p>
+                    <strong>Status:</strong> <span t-field="o.state"/><t t-if="o.inspector_id">,
+                    <span t-field="o.inspector_id.name"/>, <span t-field="o.inspection_date" t-options="{'widget': 'date'}"/></t>
+                </p>
+
+                <div class="row mt-5" style="page-break-inside: avoid;">
+                    <div class="col-6">Quality Manager<div class="border-bottom mt-5 w-75"/></div>
+                    <div class="col-6">Customer Representative<div class="border-bottom mt-5 w-75"/></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_first_article">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="aero_quality.report_first_article_document" t-lang="o.env.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

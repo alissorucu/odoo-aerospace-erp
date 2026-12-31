@@ -6,11 +6,18 @@ template_manager,template manager,model_aero_inspection_template,group_aero_qual
 template_line_read,template line read,model_aero_inspection_template_line,base.group_user,1,0,0,0
 template_line_manager,template line manager,model_aero_inspection_template_line,group_aero_quality_manager,1,1,1,1
 inspection_read,inspection read,model_aero_inspection,base.group_user,1,0,0,0
-inspection_user,inspection user,model_aero_inspection,group_aero_quality_user,1,1,1,0
-inspection_manager,inspection manager,model_aero_inspection,group_aero_quality_manager,1,1,1,1
+inspection_user,inspection user,model_aero_inspection,group_aero_quality_user,1,1,0,0
+inspection_manager,inspection manager,model_aero_inspection,group_aero_quality_manager,1,1,0,1
 inspection_line_read,inspection line read,model_aero_inspection_line,base.group_user,1,0,0,0
 inspection_line_user,inspection line user,model_aero_inspection_line,group_aero_quality_user,1,1,1,0
 inspection_line_manager,inspection line manager,model_aero_inspection_line,group_aero_quality_manager,1,1,1,1
 ncr_read,ncr read,model_aero_nonconformance,base.group_user,1,0,0,0
 ncr_user,ncr user,model_aero_nonconformance,group_aero_quality_user,1,1,1,0
 report_user,report user,model_aero_quality_report,group_aero_quality_user,1,0,0,0
+calibration_read,calibration read,model_aero_calibration,base.group_user,1,0,0,0
+calibration_user,calibration user,model_aero_calibration,group_aero_quality_user,1,1,1,0
+calibration_manager,calibration manager,model_aero_calibration,group_aero_quality_manager,1,1,1,1
+equipment_manager,equipment quality manager,maintenance.model_maintenance_equipment,group_aero_quality_manager,1,1,1,0
+change_read,engineering change read,model_aero_engineering_change,base.group_user,1,0,0,0
+change_engineer,engineering change engineer,model_aero_engineering_change,mrp.group_mrp_manager,1,1,1,1
+change_line_read,engineering change line read,model_aero_engineering_change_line,base.group_user,1,0,0,0

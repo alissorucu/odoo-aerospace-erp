@@ -1,7 +1,8 @@
 from datetime import timedelta
 
-from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.exceptions import AccessError, UserError
+from odoo.fields import Command
+from odoo.tests import new_test_user, tagged
 
 from .common import AeroCommon
 
@@ -80,3 +81,43 @@ class TestSupply(AeroCommon):
         order.aero_export_license = "EUC-2026-001"
         order.button_confirm()
         self.assertEqual(order.state, "purchase")
+
+    def test_rules_hold_after_confirmation(self):
+        """R2: a confirmed order cannot be extended with a part its supplier may not deliver."""
+        order = self._order(self.vendor_unknown, self.bolt)
+        order.button_confirm()
+        with self.assertRaisesRegex(UserError, "no valid supplier approval"), self.env.cr.savepoint():
+            order.order_line = [
+                Command.create({"product_id": self.prepreg.id, "product_qty": 1, "price_unit": 1})
+            ]
+        with self.assertRaisesRegex(UserError, "no valid supplier approval"), self.env.cr.savepoint():
+            order.order_line.product_id = self.prepreg
+
+        approved = self._order(self.vendor, self.prepreg)
+        approved.button_confirm()
+        with self.assertRaisesRegex(UserError, "no valid supplier approval"), self.env.cr.savepoint():
+            approved.partner_id = self.vendor_unknown
+
+    def test_order_cannot_be_approved_around_the_rules(self):
+        """R2: approving directly, as the API allows, is checked like confirming."""
+        order = self._order(self.vendor_unknown, self.prepreg)
+        with self.assertRaisesRegex(UserError, "no valid supplier approval"):
+            order.button_approve()
+        self.assertEqual(order.state, "draft")
+
+    def test_only_quality_changes_the_classification(self):
+        """R1: a critical part cannot be declared standard to get around the rules."""
+        engineer = new_test_user(
+            self.env, "engineer", groups="mrp.group_mrp_manager,product.group_product_manager"
+        )
+        product = self.prepreg.with_user(engineer)
+        for field, value in (
+            ("aero_part_class", "standard"),
+            ("aero_requires_inspection", False),
+            ("aero_inspection_template_id", False),
+        ):
+            with self.assertRaises(AccessError):
+                product[field] = value
+        # The same values again, and everything else, stay editable.
+        product.write({"aero_part_class": "critical", "name": "Prepreg, 200 g"})
+        self.assertEqual(self.prepreg.name, "Prepreg, 200 g")

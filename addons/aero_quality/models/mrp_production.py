@@ -1,6 +1,9 @@
 from collections import defaultdict
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+from .product_template import CRITICAL_CLASSES
 
 
 class MrpProduction(models.Model):
@@ -14,7 +17,30 @@ class MrpProduction(models.Model):
         for production in self:
             production.aero_inspection_count = len(production.aero_inspection_ids)
 
+    def action_confirm(self):
+        for production in self:
+            bom = production.bom_id
+            if bom and not bom.active and bom.product_tmpl_id.aero_part_class in CRITICAL_CLASSES:
+                raise UserError(
+                    self.env._(
+                        "%(order)s: %(revision)s is not a released revision, nothing can be built with it.",
+                        order=production.name,
+                        revision=bom.display_name,
+                    )
+                )
+        return super().action_confirm()
+
     def pre_button_mark_done(self):
+        for production in self:
+            if production.product_tracking == "serial" and len(production.lot_producing_ids) > 1:
+                # Odoo links every consumed lot to every serial number of the order.
+                raise UserError(
+                    self.env._(
+                        "%s: build each serial number on its own manufacturing order, "
+                        "so that its as-built record lists only its own components.",
+                        production.name,
+                    )
+                )
         # Refuse before Odoo offers to confirm the use of an expired lot anyway.
         self.move_raw_ids.move_line_ids.filtered("picked")._aero_check_quality_gate()
         return super().pre_button_mark_done()
@@ -35,6 +61,20 @@ class MrpProduction(models.Model):
                 quantities[line.lot_id] += line.quantity_product_uom
         for lot, quantity in quantities.items():
             lot._aero_open_inspection(quantity, "final", production=self)
+
+    def _aero_is_first_article(self):
+        """Was nothing accepted yet that was built with this revision of a critical product?"""
+        self.ensure_one()
+        if not self.bom_id or self.product_id.aero_part_class not in CRITICAL_CLASSES:
+            return False
+        return not self.env["aero.inspection"].sudo().search_count(
+            [
+                ("inspection_type", "=", "final"),
+                ("state", "=", "passed"),
+                ("production_id.bom_id", "=", self.bom_id.id),
+            ],
+            limit=1,
+        )
 
     def _aero_component_deviations(self):
         """List components whose consumption differs from what the order planned."""

@@ -3,6 +3,7 @@ from . import product_template
 from . import stock_location
 from . import stock_lot
 from . import supplier_approval
+from . import equipment
 from . import res_partner
 from . import purchase_order
 from . import inspection
@@ -13,4 +14,5 @@ from . import stock_picking
 from . import stock_move_line
 from . import mrp_production
 from . import mrp_bom
+from . import engineering_change
 from . import dashboard

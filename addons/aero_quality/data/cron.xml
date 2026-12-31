@@ -8,4 +8,12 @@
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
     </record>
+    <record id="cron_remind_calibration" model="ir.cron">
+        <field name="name">Aerospace Quality: remind due calibrations</field>
+        <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_remind_calibration()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
 </odoo>

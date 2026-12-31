@@ -28,6 +28,11 @@
             <field name="model_id" ref="model_aero_inspection"/>
             <field name="domain_force">[('company_id', 'in', company_ids)]</field>
         </record>
+        <record id="rule_inspection_line_company" model="ir.rule">
+            <field name="name">Quality inspection check: company</field>
+            <field name="model_id" ref="model_aero_inspection_line"/>
+            <field name="domain_force">[('inspection_id.company_id', 'in', company_ids)]</field>
+        </record>
         <record id="rule_nonconformance_company" model="ir.rule">
             <field name="name">Nonconformance: company</field>
             <field name="model_id" ref="model_aero_nonconformance"/>
@@ -37,6 +42,23 @@
             <field name="name">Quality report: company</field>
             <field name="model_id" ref="model_aero_quality_report"/>
             <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_calibration_company" model="ir.rule">
+            <field name="name">Calibration: company</field>
+            <field name="model_id" ref="model_aero_calibration"/>
+            <field name="domain_force">[('equipment_id.company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_engineering_change_company" model="ir.rule">
+            <field name="name">Engineering change: company</field>
+            <field name="model_id" ref="model_aero_engineering_change"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <!-- Without this, users only see the equipment they follow. -->
+        <record id="rule_equipment_quality" model="ir.rule">
+            <field name="name">Quality staff: measuring instruments</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="domain_force">[('aero_measuring', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('group_aero_quality_user'))]"/>
         </record>
     </data>
 </odoo>

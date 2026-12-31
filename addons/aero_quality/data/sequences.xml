@@ -14,4 +14,18 @@
         <field name="padding">4</field>
         <field name="company_id" eval="False"/>
     </record>
+    <record id="seq_calibration" model="ir.sequence">
+        <field name="name">Calibration</field>
+        <field name="code">aero.calibration</field>
+        <field name="prefix">CAL/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_engineering_change" model="ir.sequence">
+        <field name="name">Engineering Change</field>
+        <field name="code">aero.engineering.change</field>
+        <field name="prefix">ECO/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
 </odoo>

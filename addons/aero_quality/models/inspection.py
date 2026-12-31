@@ -5,7 +5,7 @@ from odoo.fields import Command
 from .product_template import CRITICAL_CLASSES
 
 CHECK_TYPES = [("visual", "Visual / Document"), ("measure", "Measurement")]
-CRITERIA_FIELDS = ("name", "check_type", "value_min", "value_max", "unit")
+CRITERIA_FIELDS = ("name", "check_type", "value_min", "value_max", "unit", "requires_instrument")
 
 
 class AeroInspectionTemplate(models.Model):
@@ -24,13 +24,25 @@ class AeroInspectionTemplateLine(models.Model):
     _description = "Inspection Plan Check"
     _order = "sequence, id"
 
-    template_id = fields.Many2one("aero.inspection.template", required=True, ondelete="cascade")
+    template_id = fields.Many2one(
+        "aero.inspection.template", required=True, ondelete="cascade", index=True
+    )
     sequence = fields.Integer(default=10)
     name = fields.Char(string="Check", required=True)
     check_type = fields.Selection(CHECK_TYPES, string="Type", required=True, default="visual")
     value_min = fields.Float(string="Minimum", digits=(16, 4))
     value_max = fields.Float(string="Maximum", digits=(16, 4))
     unit = fields.Char()
+    requires_instrument = fields.Boolean(
+        string="Calibrated Instrument Required",
+        help="The check only counts when it names an instrument with a valid calibration.",
+    )
+    equipment_id = fields.Many2one(
+        "maintenance.equipment",
+        string="Usual Instrument",
+        domain=[("aero_measuring", "=", True)],
+        help="Proposed on every inspection, where another one can be chosen.",
+    )
 
     _limits_ordered = models.Constraint(
         "CHECK(check_type != 'measure' OR value_max >= value_min)",
@@ -44,7 +56,16 @@ class AeroInspection(models.Model):
     _inherit = ["aero.audit.mixin", "mail.thread", "mail.activity.mixin"]
     _order = "id desc"
 
-    _closed_states = ("passed", "failed")
+    _initial_state = "draft"
+    _locked_states = ("passed", "failed")
+    # What was inspected, and by whom, is recorded by the system and never typed in.
+    _workflow_fields = frozenset(
+        {
+            "name", "inspection_type", "picking_id", "production_id", "origin_nonconformance_id",
+            "origin_calibration_id", "first_article", "partner_id", "product_id", "lot_id", "quantity", "company_id", "inspector_id",
+            "inspection_date",
+        }
+    )
 
     name = fields.Char(string="Reference", default="/", readonly=True, copy=False)
     inspection_type = fields.Selection(
@@ -63,7 +84,14 @@ class AeroInspection(models.Model):
         "mrp.production", string="Manufacturing Order", readonly=True, index=True
     )
     origin_nonconformance_id = fields.Many2one(
-        "aero.nonconformance", string="Re-inspection After", readonly=True
+        "aero.nonconformance", string="Re-inspection After", readonly=True, index=True
+    )
+    origin_calibration_id = fields.Many2one(
+        "aero.calibration", string="Recalled By Calibration", readonly=True, index=True
+    )
+    first_article = fields.Boolean(
+        readonly=True,
+        help="First product built with this revision. A quality manager has to accept it.",
     )
     partner_id = fields.Many2one("res.partner", string="Supplier", readonly=True, index=True)
     product_id = fields.Many2one("product.product", required=True, readonly=True, index=True)
@@ -115,7 +143,8 @@ class AeroInspection(models.Model):
 
     @api.model
     def _create_for_lot(
-        self, lot, quantity, inspection_type, picking=None, production=None, nonconformance=None
+        self, lot, quantity, inspection_type, picking=None, production=None, nonconformance=None,
+        calibration=None,
     ):
         """Open the inspection of a lot with a snapshot of its plan.
 
@@ -129,6 +158,8 @@ class AeroInspection(models.Model):
                 "picking_id": picking and picking.id,
                 "production_id": production and production.id,
                 "origin_nonconformance_id": nonconformance and nonconformance.id,
+                "origin_calibration_id": calibration and calibration.id,
+                "first_article": bool(production) and production._aero_is_first_article(),
                 "partner_id": partner.id,
                 "company_id": company.id,
                 "product_id": lot.product_id.id,
@@ -136,7 +167,11 @@ class AeroInspection(models.Model):
                 "quantity": quantity,
                 "line_ids": [
                     Command.create(
-                        {"sequence": line.sequence, **{f: line[f] for f in CRITERIA_FIELDS}}
+                        {
+                            "sequence": line.sequence,
+                            "equipment_id": line.equipment_id.id,
+                            **{f: line[f] for f in CRITERIA_FIELDS},
+                        }
                     )
                     for line in lot.product_id.aero_inspection_template_id.line_ids
                 ],
@@ -161,8 +196,19 @@ class AeroInspection(models.Model):
                         inspection.name,
                     )
                 )
+            if inspection.first_article and not self.env.user.has_group(
+                "aero_quality.group_aero_quality_manager"
+            ):
+                raise AccessError(
+                    self.env._(
+                        "%s is a first article inspection: only a quality manager can accept it.",
+                        inspection.name,
+                    )
+                )
+            inspection.line_ids._record_calibration()
             inspection._close("passed")
-            inspection.lot_id.sudo().aero_quality_state = "released"
+            # Not always a release: another inspection or a nonconformance may still be open.
+            inspection.lot_id._aero_update_quality_state()
         return True
 
     def action_fail(self):
@@ -173,6 +219,7 @@ class AeroInspection(models.Model):
             raise UserError(
                 self.env._("%s: record the failed check, or explain the problem in the notes.", self.name)
             )
+        self.line_ids._record_calibration()
         self._close("failed")
         nonconformance = self.env["aero.nonconformance"].create(
             {
@@ -229,6 +276,21 @@ class AeroInspectionLine(models.Model):
     value_min = fields.Float(string="Minimum", digits=(16, 4))
     value_max = fields.Float(string="Maximum", digits=(16, 4))
     unit = fields.Char()
+    requirement = fields.Char(compute="_compute_requirement")
+    requires_instrument = fields.Boolean(string="Calibrated Instrument Required")
+    equipment_id = fields.Many2one(
+        "maintenance.equipment",
+        string="Instrument",
+        index="btree_not_null",
+        domain=[("aero_measuring", "=", True)],
+    )
+    calibration_id = fields.Many2one(
+        "aero.calibration",
+        string="Calibration",
+        readonly=True,
+        index="btree_not_null",
+        help="The calibration that was valid when the inspection was completed.",
+    )
     # Zero is a valid measurement, so "measured" is stored separately.
     is_measured = fields.Boolean(string="Measured")
     measured_value = fields.Float(string="Value", digits=(16, 4))
@@ -244,15 +306,23 @@ class AeroInspectionLine(models.Model):
     )
     def _compute_result(self):
         for line in self:
-            if line.check_type == "measure":
-                if not line.is_measured:
-                    line.result = "pending"
-                elif line.value_min <= line.measured_value <= line.value_max:
-                    line.result = "pass"
-                else:
-                    line.result = "fail"
-            else:
-                line.result = {"ok": "pass", "nok": "fail"}.get(line.visual_result, "pending")
+            line.result = line._get_result()
+
+    @api.depends("check_type", "value_min", "value_max", "unit")
+    def _compute_requirement(self):
+        number = self.env["stock.lot"]._aero_format_number
+        for line in self:
+            line.requirement = line.check_type == "measure" and " ".join(
+                filter(None, [f"{number(line.value_min)} – {number(line.value_max)}", line.unit])
+            )
+
+    def _get_result(self):
+        self.ensure_one()
+        if self.check_type != "measure":
+            return {"ok": "pass", "nok": "fail"}.get(self.visual_result, "pending")
+        if not self.is_measured:
+            return "pending"
+        return "pass" if self.value_min <= self.measured_value <= self.value_max else "fail"
 
     @api.onchange("measured_value")
     def _onchange_measured_value(self):
@@ -263,10 +333,15 @@ class AeroInspectionLine(models.Model):
     def create(self, vals_list):
         lines = super().create(vals_list)
         lines._check_inspection_is_open()
+        lines._check_result_is_calculated()
+        if not self.env.su and lines.calibration_id:
+            lines._raise_calibration_is_protected()
         return lines
 
     def write(self, vals):
         self._check_inspection_is_open()
+        if "calibration_id" in vals and not self.env.su:
+            self._raise_calibration_is_protected()
         # The person who measures must not be able to move the goalposts.
         protected = {*CRITERIA_FIELDS, "inspection_id"} & set(vals)
         if protected and not (
@@ -275,7 +350,37 @@ class AeroInspectionLine(models.Model):
             raise AccessError(
                 self.env._("Only a quality manager can change the acceptance criteria.")
             )
-        return super().write(vals)
+        result = super().write(vals)
+        self._check_result_is_calculated()
+        return result
+
+    def _raise_calibration_is_protected(self):
+        raise AccessError(
+            self.env._("The calibration is recorded when the inspection is completed.")
+        )
+
+    def _record_calibration(self):
+        """Keep which calibration covered each measurement, or refuse the measurement."""
+        for line in self.filtered("is_measured"):
+            if line.check_type != "measure":
+                continue
+            if line.requires_instrument and not line.equipment_id:
+                raise UserError(
+                    self.env._(
+                        "%(inspection)s: choose the instrument used for the check %(check)s.",
+                        inspection=line.inspection_id.name,
+                        check=line.name,
+                    )
+                )
+            line.equipment_id._aero_check_calibration()
+            line.sudo().calibration_id = line.equipment_id.sudo().aero_calibration_id
+
+    def _check_result_is_calculated(self):
+        """A stored computed field accepts a written value: refuse a result that was typed in."""
+        if any(line.result != line._get_result() for line in self):
+            raise AccessError(
+                self.env._("The result of a check follows from its finding, it cannot be set by hand.")
+            )
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_closed(self):

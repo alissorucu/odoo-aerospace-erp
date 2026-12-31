@@ -38,7 +38,17 @@ class AeroQualityDashboard(models.AbstractModel):
                 "stock.lot",
                 [("aero_quality_state", "in", ("quarantine", "rejected")), ("product_qty", ">", 0)],
             ),
+            (
+                self.env._("Changes to Approve"),
+                "aero.engineering.change",
+                [("state", "=", "review")],
+            ),
             (self.env._("Approvals Expiring in 60 Days"), "aero.supplier.approval", expiring),
+            (
+                self.env._("Instruments to Calibrate"),
+                "maintenance.equipment",
+                self.env["maintenance.equipment"]._aero_calibration_due_domain(),
+            ),
         ]
         return [
             {
@@ -108,6 +118,15 @@ class AeroQualityDashboard(models.AbstractModel):
         nonconformances = self.env["aero.nonconformance"].search(
             [("state", "!=", "closed")], order="create_date", limit=WORKLIST_SIZE
         )
+        changes = self.env["aero.engineering.change"].search(
+            [("state", "=", "review")], order="create_date", limit=WORKLIST_SIZE
+        )
+        # An engineering change is about a revision of a product, the others about one lot.
+        subjects = [
+            *((record, record.product_id, record.lot_id.name) for record in inspections),
+            *((record, record.product_id, record.lot_id.name) for record in nonconformances),
+            *((record, record.product_tmpl_id, record.new_bom_id.code) for record in changes),
+        ]
         now = fields.Datetime.now()
         rows = [
             {
@@ -117,10 +136,10 @@ class AeroQualityDashboard(models.AbstractModel):
                 "status": dict(record._fields["state"]._description_selection(self.env))[
                     record.state
                 ],
-                "product": record.product_id.display_name,
-                "lot": record.lot_id.name,
+                "product": product.display_name,
+                "lot": lot,
                 "days": (now - record.create_date).days,
             }
-            for record in [*inspections, *nonconformances]
+            for record, product, lot in subjects
         ]
         return sorted(rows, key=lambda row: -row["days"])[:WORKLIST_SIZE]

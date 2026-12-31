@@ -42,6 +42,10 @@
                                 string="Supplier Return" invisible="not return_picking_id"/>
                         <button name="action_open_scraps" type="object" class="oe_stat_button" icon="fa-trash"
                                 string="Scrap" invisible="not scrap_ids"/>
+                        <button name="action_engineering_changes" type="object" class="oe_stat_button" icon="fa-random"
+                                groups="mrp.group_mrp_manager,aero_quality.group_aero_quality_manager" invisible="not id">
+                            <field name="engineering_change_count" widget="statinfo" string="Engineering Changes"/>
+                        </button>
                         <field name="return_picking_id" invisible="1"/>
                         <field name="scrap_ids" invisible="1"/>
                     </div>
@@ -52,8 +56,8 @@
                     <div class="oe_title"><h1><field name="name"/></h1></div>
                     <group>
                         <group string="Part">
-                            <field name="product_id" readonly="inspection_id or state == 'closed'"/>
-                            <field name="lot_id" readonly="inspection_id or state == 'closed'" options="{'no_create': True}"/>
+                            <field name="product_id" readonly="id"/>
+                            <field name="lot_id" readonly="id" options="{'no_create': True}"/>
                             <field name="quantity" readonly="state == 'closed'"/>
                             <field name="partner_id" readonly="inspection_id or state == 'closed'"/>
                             <field name="inspection_id" invisible="not inspection_id"/>

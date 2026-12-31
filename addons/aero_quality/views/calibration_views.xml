@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_calibration_list" model="ir.ui.view">
+        <field name="name">aero.calibration.list</field>
+        <field name="model">aero.calibration</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'draft'">
+                <field name="name" decoration-bf="1"/>
+                <field name="equipment_id"/>
+                <field name="date"/>
+                <field name="date_due"/>
+                <field name="partner_id" optional="show"/>
+                <field name="certificate_number" optional="show"/>
+                <field name="result" widget="badge" decoration-success="result == 'pass'"
+                       decoration-warning="result == 'adjusted'" decoration-danger="result == 'fail'"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_calibration_form" model="ir.ui.view">
+        <field name="name">aero.calibration.form</field>
+        <field name="model">aero.calibration</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft'" groups="aero_quality.group_aero_quality_user"
+                            confirm="The calibration can no longer be changed afterwards. Continue?"/>
+                    <button name="action_reinspect" type="object" string="Recall Lots in Stock" class="btn-primary"
+                            invisible="state != 'confirmed' or suspect_inspection_count == 0"
+                            groups="aero_quality.group_aero_quality_manager"
+                            confirm="Released lots that are still in stock go back to quarantine for a new inspection. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_suspect_inspections" type="object" class="oe_stat_button" icon="fa-question-circle"
+                                invisible="suspect_inspection_count == 0">
+                            <field name="suspect_inspection_count" widget="statinfo" string="In Doubt"/>
+                        </button>
+                        <button name="action_affected_lots" type="object" class="oe_stat_button" icon="fa-sitemap"
+                                invisible="affected_lot_count == 0">
+                            <field name="affected_lot_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="suspect_inspection_count == 0">
+                        The instrument was out of tolerance: the lots accepted with it since its previous calibration are
+                        in doubt. The buttons above list the inspections, and the products that contain those lots.
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Calibration">
+                            <field name="equipment_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="result" readonly="state != 'draft'"/>
+                            <field name="date_due" readonly="state != 'draft'" invisible="result == 'fail'"/>
+                            <field name="deviation" readonly="state != 'draft'" invisible="result == 'pass'"
+                                   placeholder="e.g. Reads 0.04 mm too low between 10 and 25 mm"/>
+                        </group>
+                        <group string="Evidence">
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="certificate_number" readonly="state != 'draft'"/>
+                            <field name="certificate_filename" invisible="1"/>
+                            <field name="certificate_file" filename="certificate_filename" readonly="state != 'draft'"/>
+                            <field name="previous_id" invisible="not previous_id"/>
+                            <field name="confirmed_by_id" invisible="state != 'confirmed'" widget="many2one_avatar_user"/>
+                        </group>
+                    </group>
+                    <field name="reinspection_ids" readonly="1" invisible="not reinspection_ids">
+                        <list>
+                            <field name="name" string="Re-inspection"/>
+                            <field name="product_id"/>
+                            <field name="lot_id"/>
+                            <field name="state" widget="badge" decoration-success="state == 'passed'"
+                                   decoration-danger="state == 'failed'" decoration-info="state == 'draft'"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_calibration_search" model="ir.ui.view">
+        <field name="name">aero.calibration.search</field>
+        <field name="model">aero.calibration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="certificate_number"/>
+                <field name="partner_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="out_of_tolerance" string="Out of Tolerance" domain="[('result', '!=', 'pass')]"/>
+                <separator/>
+                <filter name="date" string="Calibrated On" date="date"/>
+                <group>
+                    <filter name="group_equipment" string="Instrument" context="{'group_by': 'equipment_id'}"/>
+                    <filter name="group_result" string="Result" context="{'group_by': 'result'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_calibration" model="ir.actions.act_window">
+        <field name="name">Calibrations</field>
+        <field name="res_model">aero.calibration</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record a calibration</p>
+            <p>When the instrument turns out to be out of tolerance, the lots accepted with it are listed right away.</p>
+        </field>
+    </record>
+
+    <!-- Own list and search: the standard ones are about office equipment and its owners. -->
+    <record id="view_measuring_instrument_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.list.aero</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" decoration-bf="1"/>
+                <field name="serial_no"/>
+                <field name="model" optional="show"/>
+                <field name="technician_user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="aero_calibration_id" optional="hide"/>
+                <field name="aero_calibration_due" width="140px"/>
+                <field name="aero_calibration_state" widget="badge" decoration-success="aero_calibration_state == 'valid'"
+                       decoration-warning="aero_calibration_state == 'expiring'"
+                       decoration-danger="aero_calibration_state in ('expired', 'out_of_tolerance', 'none')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_measuring_instrument_search" model="ir.ui.view">
+        <field name="name">maintenance.equipment.search.aero</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Instrument" filter_domain="['|', ('name', 'ilike', self), ('serial_no', 'ilike', self)]"/>
+                <field name="category_id"/>
+                <filter name="usable" string="Calibrated" domain="[('aero_calibration_due', '&gt;=', 'today')]"/>
+                <filter name="not_usable" string="Not Calibrated" domain="['|', ('aero_calibration_due', '=', False), ('aero_calibration_due', '&lt;', 'today')]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_measuring_instrument" model="ir.actions.act_window">
+        <field name="name">Measuring Instruments</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('aero_measuring', '=', True)]</field>
+        <field name="context">{'default_aero_measuring': True}</field>
+        <field name="view_id" ref="view_measuring_instrument_list"/>
+        <field name="search_view_id" ref="view_measuring_instrument_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a measuring instrument</p>
+            <p>Only instruments with a valid calibration can be used in an inspection.</p>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_form_aero" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.aero</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_aero_calibrations" type="object" class="oe_stat_button" icon="fa-balance-scale"
+                        invisible="not aero_measuring">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="aero_calibration_state"/></span>
+                        <span class="o_stat_text">Calibration</span>
+                    </div>
+                </button>
+            </div>
+            <field name="owner_user_id" position="after">
+                <field name="aero_measuring"/>
+                <field name="aero_calibration_due" invisible="not aero_measuring"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 PART_CLASSES = [
     ("standard", "Standard"),
@@ -7,6 +7,11 @@ PART_CLASSES = [
     ("flight_safety", "Flight Safety Critical"),
 ]
 CRITICAL_CLASSES = ("critical", "flight_safety")
+# Every quality rule starts from these fields.
+CLASSIFICATION_FIELDS = (
+    "aero_part_class", "aero_requires_inspection", "aero_inspection_template_id",
+    "aero_export_controlled",
+)
 
 
 class ProductTemplate(models.Model):
@@ -39,6 +44,22 @@ class ProductTemplate(models.Model):
         help="Rate declared by the supplier of a purchased part. For manufactured products the "
         "rate is computed on the bill of materials.",
     )
+
+    def write(self, vals):
+        changed = [
+            field
+            for field in CLASSIFICATION_FIELDS
+            if field in vals
+            and any(self._fields[field].convert_to_write(p[field], p) != vals[field] for p in self)
+        ]
+        # Otherwise anyone who may edit a product could lift its purchasing and revision rules.
+        if changed and not (
+            self.env.su or self.env.user.has_group("aero_quality.group_aero_quality_manager")
+        ):
+            raise AccessError(
+                self.env._("Only a quality manager can change the quality classification of a product.")
+            )
+        return super().write(vals)
 
     @api.constrains("aero_local_rate")
     def _check_aero_local_rate(self):

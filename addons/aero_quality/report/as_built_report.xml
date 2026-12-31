@@ -11,6 +11,24 @@
         <field name="binding_type">report</field>
     </record>
 
+    <!-- Requirement, result and instrument of one inspection check, shared by the reports. -->
+    <template id="report_check_result">
+        <t t-set="lot" t-value="line.inspection_id.lot_id"/>
+        <td class="text-end text-nowrap">
+            <t t-out="line.requirement or '-'"/>
+        </td>
+        <td class="text-end text-nowrap">
+            <t t-if="line.is_measured"><t t-out="lot._aero_format_number(line.measured_value)"/> <t t-out="line.unit"/></t>
+            <span t-elif="line.visual_result" t-field="line.visual_result"/>
+            <t t-else="">-</t>
+        </td>
+        <td>
+            <!-- Whoever may print the record may see the instrument, without access to the equipment. -->
+            <t t-if="line.equipment_id"><t t-out="line.sudo().equipment_id.serial_no or line.sudo().equipment_id.name"/><t t-if="line.calibration_id">, <t t-out="line.calibration_id.certificate_number"/></t></t>
+            <t t-else="">-</t>
+        </td>
+    </template>
+
     <template id="report_as_built_document">
         <t t-call="web.external_layout">
             <t t-set="record" t-value="o._aero_as_built()"/>
@@ -38,19 +56,15 @@
                 </p>
                 <table t-if="acceptance" class="table table-sm">
                     <thead>
-                        <tr><th>Check</th><th class="text-end">Accepted Range</th><th class="text-end">Result</th></tr>
+                        <tr>
+                            <th>Check</th><th class="text-end">Accepted Range</th><th class="text-end">Result</th>
+                            <th>Instrument / Calibration</th>
+                        </tr>
                     </thead>
                     <tbody>
                         <tr t-foreach="acceptance.line_ids" t-as="line">
                             <td><span t-field="line.name"/></td>
-                            <td class="text-end">
-                                <t t-if="line.check_type == 'measure'"><t t-out="o._aero_format_number(line.value_min)"/> – <t t-out="o._aero_format_number(line.value_max)"/> <t t-out="line.unit"/></t>
-                                <t t-else="">-</t>
-                            </td>
-                            <td class="text-end">
-                                <t t-if="line.check_type == 'measure'"><t t-out="o._aero_format_number(line.measured_value)"/> <t t-out="line.unit"/></t>
-                                <span t-else="" t-field="line.visual_result"/>
-                            </td>
+                            <t t-call="aero_quality.report_check_result"/>
                         </tr>
                     </tbody>
                 </table>
@@ -75,6 +89,13 @@
                     </tbody>
                 </table>
 
+                <p t-if="record['changes']">
+                    <strong>Engineering changes built in:</strong>
+                    <t t-foreach="record['changes']" t-as="change">
+                        <br/><span t-out="change.name"/>: <span t-out="change.title"/> (<span t-out="change.new_bom_id.code"/>)
+                    </t>
+                </p>
+
                 <h4>3. Installed Components (<t t-out="len(record['rows'])"/>)</h4>
                 <table class="table table-sm" style="table-layout: fixed; width: 100%;">
                     <thead>
@@ -92,6 +113,7 @@
                             <td>
                                 <div t-att-style="'padding-left: %smm' % ((row['level'] - 1) * 5)">
                                     <span t-out="row['product'].display_name"/>
+                                    <t t-if="row['revision']"><br/><small class="text-muted" t-out="row['revision']"/></t>
                                 </div>
                             </td>
                             <td class="text-nowrap"><span t-out="row['lot'].name or '-'"/></td>

@@ -1,13 +1,33 @@
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
+
+# Changing one of these on a line that is already done moves the stock again.
+STOCK_FIELDS = {"product_id", "lot_id", "quantity", "location_id", "location_dest_id"}
 
 
 class StockMoveLine(models.Model):
     _inherit = "stock.move.line"
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        # A line added to a finished operation moves stock without any validation.
+        lines.filtered(lambda line: line.state == "done")._aero_check_quality_gate()
+        return lines
+
+    def write(self, vals):
+        result = super().write(vals)
+        if STOCK_FIELDS & set(vals):
+            self.filtered(lambda line: line.state == "done")._aero_check_quality_gate()
+        return result
+
     def _action_done(self):
         self._aero_check_quality_gate()
-        return super()._action_done()
+        named = self.filtered(lambda line: line.lot_name and not line.lot_id)
+        result = super()._action_done()
+        # A lot typed by its name only becomes a known lot during the validation.
+        named.exists()._aero_check_quality_gate()
+        return result
 
     def _aero_check_quality_gate(self):
         """Every stock movement of a lot passes here, whatever screen or API triggered it."""
@@ -41,11 +61,15 @@ class StockMoveLine(models.Model):
         """Entering stock, or leaving it as a return or as scrap, needs no approval."""
         self.ensure_one()
         source, destination = self.location_id, self.location_dest_id
-        return (
-            source.usage in ("supplier", "customer", "inventory")
-            or bool(self.move_id.production_id)
-            # Dismantling is how a rejected assembly is taken apart.
-            or bool(self.move_id.unbuild_id or self.move_id.consume_unbuild_id)
-            or destination.usage in ("supplier", "inventory")
-            or destination.aero_quarantine
+        if destination.usage in ("supplier", "inventory") or destination.aero_quarantine:
+            return True
+        move = self.move_id
+        # Dismantling is how a rejected assembly is taken apart.
+        if move.production_id or move.unbuild_id or move.consume_unbuild_id:
+            return True
+        # A receipt, a customer return or a stock count brings goods in. It is no way to
+        # send a blocked lot straight on to production or to a customer.
+        return source.usage in ("supplier", "customer", "inventory") and destination.usage not in (
+            "production",
+            "customer",
         )

@@ -1,0 +1,9 @@
+id,equipment_id/id,date,date_due,result,certificate_number,partner_id/id
+aero_demo.kalib_terazi,aero_demo.cihaz_terazi,bugün-210,bugün+155,pass,DEMO-KAL-3101,aero_demo.lab_kalibrasyon
+aero_demo.kalib_kumpas,aero_demo.cihaz_kumpas,bugün-345,bugün+20,pass,DEMO-KAL-3102,aero_demo.lab_kalibrasyon
+aero_demo.kalib_multimetre,aero_demo.cihaz_multimetre,bugün-205,bugün+160,pass,DEMO-KAL-3103,aero_demo.lab_kalibrasyon
+aero_demo.kalib_kompresyon,aero_demo.cihaz_kompresyon,bugün-190,bugün+175,pass,DEMO-KAL-3104,aero_demo.lab_kalibrasyon
+aero_demo.kalib_mikrometre,aero_demo.cihaz_mikrometre,bugün-200,bugün+165,pass,DEMO-KAL-3105,aero_demo.lab_kalibrasyon
+aero_demo.kalib_mikrometre_yedek,aero_demo.cihaz_mikrometre_yedek,bugün-380,bugün-15,pass,DEMO-KAL-3106,aero_demo.lab_kalibrasyon
+aero_demo.kalib_kantar,aero_demo.cihaz_kantar,bugün-120,bugün+245,pass,DEMO-KAL-3107,aero_demo.lab_kalibrasyon
+aero_demo.kalib_takometre,aero_demo.cihaz_takometre,bugün-120,bugün+245,pass,DEMO-KAL-3108,aero_demo.lab_kalibrasyon

@@ -112,3 +112,58 @@ class TestNonconformance(AeroCommon):
         )[0].decode()
         for expected in (ncr.name, "L-1", "Oven temperature", "Use As Is"):
             self.assertIn(expected, html)
+
+    def test_workflow_fields_cannot_be_written(self):
+        """R6: the lot, the decider and the status come from the workflow, never from a user."""
+        _receipt, lots = self._receive("L-1", "L-2")
+        self._inspect(lots[0], passed=False)
+        ncr = lots[0].aero_nonconformance_ids.with_user(self.manager)
+        for vals in ({"lot_id": lots[1].id}, {"decided_by_id": self.inspector.id}):
+            with self.assertRaises(AccessError):
+                ncr.write(vals)
+        with self.assertRaises(AccessError):
+            self.env["aero.nonconformance"].with_user(self.inspector).with_context(
+                default_state="closed"
+            ).create({"product_id": self.prepreg.id, "lot_id": lots[1].id, "description": "Forged"})
+        with self.assertRaises(AccessError):
+            ncr.with_user(self.buyer).action_review()
+
+    def test_decision_never_removes_more_than_reported(self):
+        """R7: a return or a scrap takes the whole lot, so the report has to cover it."""
+        _receipt, lot = self._receive("BAD")
+        self._inspect(lot, passed=False)
+        ncr = lot.aero_nonconformance_ids.with_user(self.manager)
+        ncr.action_review()
+        ncr.write({"quantity": 2, "disposition": "scrap", "root_cause": "Oven temperature"})
+        with self.assertRaisesRegex(UserError, "covers 2 "), self.env.cr.savepoint():
+            ncr.action_close()
+        self.assertEqual(lot.product_qty, 10)
+        ncr.quantity = 10
+        ncr.action_close()
+        self.assertEqual(lot.product_qty, 0)
+
+    def test_scrap_after_putaway_keeps_the_other_lot_awaited(self):
+        """R7: only goods that were still in quarantine are taken off the put-away."""
+        receipt, lots = self._receive("FIRST", "SECOND")
+        putaway = self._putaway(receipt)
+        self._inspect(lots[0])
+        putaway.move_line_ids.filtered(lambda line: line.lot_id == lots[1]).unlink()
+        self._validate(putaway.with_user(self.storekeeper))
+        backorder = self._putaway(receipt) - putaway
+        self.assertEqual(backorder.move_ids.product_uom_qty, 10)
+
+        # A defect shows up later in the lot that is already in stock.
+        ncr = (
+            self.env["aero.nonconformance"]
+            .with_user(self.inspector)
+            .create({"product_id": self.prepreg.id, "lot_id": lots[0].id, "description": "Voids"})
+        )
+        self.assertEqual(ncr.quantity, 10)
+        ncr = ncr.with_user(self.manager)
+        ncr.action_review()
+        ncr.write({"disposition": "scrap", "root_cause": "Storage"})
+        ncr.action_close()
+        self.assertEqual(lots[0].product_qty, 0)
+        self.assertEqual(backorder.state, "assigned")
+        self.assertEqual(backorder.move_ids.product_uom_qty, 10)
+        self.assertEqual(backorder.move_line_ids.lot_id, lots[1])

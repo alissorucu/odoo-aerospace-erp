@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 
 
 class StockLot(models.Model):
@@ -32,9 +32,11 @@ class StockLot(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if any(vals.get("aero_quality_state", "none") != "none" for vals in vals_list):
+        lots = super().create(vals_list)
+        # Checked on the result, because a status can also arrive as a context default.
+        if any(lot.aero_quality_state != "none" for lot in lots):
             self._aero_check_state_access()
-        return super().create(vals_list)
+        return lots
 
     def write(self, vals):
         if "aero_quality_state" in vals:
@@ -78,16 +80,37 @@ class StockLot(models.Model):
         self.ensure_one()
         return bool(self.expiration_date) and self.expiration_date <= fields.Datetime.now()
 
-    def _aero_open_inspection(self, quantity, inspection_type, **origin):
-        """Put the lot in quarantine and open its inspection."""
+    def _aero_update_quality_state(self, closing=None):
+        """Set the status from what is still open on the lot.
+
+        An open nonconformance keeps the lot rejected and a pending inspection keeps it in
+        quarantine, whoever passes another inspection or accepts another deviation meanwhile.
+
+        :param closing: the nonconformance that is being closed right now
+        """
         self.ensure_one()
         lot = self.sudo()
-        lot.aero_quality_state = "quarantine"
-        return self.env["aero.inspection"].sudo()._create_for_lot(
+        open_ncrs = lot.aero_nonconformance_ids.filtered(lambda ncr: ncr.state != "closed")
+        if closing:
+            open_ncrs -= closing
+        if open_ncrs:
+            lot.aero_quality_state = "rejected"
+        elif lot.aero_inspection_ids.filtered(lambda inspection: inspection.state == "draft"):
+            lot.aero_quality_state = "quarantine"
+        else:
+            lot.aero_quality_state = "released"
+
+    def _aero_open_inspection(self, quantity, inspection_type, **origin):
+        """Open the inspection of the lot, which puts it in quarantine."""
+        self.ensure_one()
+        lot = self.sudo()
+        inspection = self.env["aero.inspection"].sudo()._create_for_lot(
             lot, quantity, inspection_type, **origin
         )
+        lot._aero_update_quality_state(closing=origin.get("nonconformance"))
+        return inspection
 
-    def _aero_reinspect(self, nonconformance=None):
+    def _aero_reinspect(self, nonconformance=None, calibration=None):
         """Open a new inspection, linked to the operation that brought the lot into stock."""
         self.ensure_one()
         produced = self._aero_produced_lines()[-1:]
@@ -99,6 +122,7 @@ class StockLot(models.Model):
             picking=received.move_id.picking_id if not produced else None,
             production=produced.move_id.production_id,
             nonconformance=nonconformance,
+            calibration=calibration,
         )
 
     def action_aero_request_inspection(self):
@@ -106,6 +130,11 @@ class StockLot(models.Model):
         self.ensure_one()
         if not self.env.user.has_group("aero_quality.group_aero_quality_user"):
             raise AccessError(self.env._("Only quality staff can request an inspection."))
+        if self.aero_nonconformance_ids.filtered(lambda ncr: ncr.state != "closed"):
+            # A new inspection must not become a way around the quality manager's decision.
+            raise UserError(
+                self.env._("Lot %s has an open nonconformance report. It must be decided first.", self.name)
+            )
         inspection = self.aero_inspection_ids.filtered(lambda i: i.state == "draft")[:1]
         inspection = inspection or self._aero_reinspect()
         return {
@@ -160,7 +189,8 @@ class StockLot(models.Model):
         """Return the as-built record of a manufactured lot.
 
         :return: ``rows`` (one per consumed component, sub-assemblies included),
-            ``deviations`` (differences with the planned components) and ``productions``.
+            ``deviations`` (differences with the planned components), ``productions`` and
+            ``changes`` (the engineering changes built into it).
         """
         self.ensure_one()
         rows, productions = self._aero_collect_as_built()
@@ -168,6 +198,9 @@ class StockLot(models.Model):
             "rows": rows,
             "productions": productions,
             "deviations": productions._aero_component_deviations(),
+            "changes": productions.bom_id.aero_origin_change_ids.filtered(
+                lambda change: change.state == "approved"
+            ),
             "acceptance": self.aero_inspection_ids.filtered(
                 lambda i: i.inspection_type == "final" and i.state == "passed"
             )[:1],
@@ -198,6 +231,7 @@ class StockLot(models.Model):
                     or lot.sudo().purchase_order_ids.partner_id.commercial_partner_id[:1],
                     "inspection": inspection,
                     "nonconformances": lot.aero_nonconformance_ids,
+                    "revision": lot._aero_produced_lines().move_id.production_id.bom_id[:1].code,
                 }
             )
             if lot:
@@ -222,9 +256,13 @@ class StockLot(models.Model):
 
     def action_aero_where_used(self):
         self.ensure_one()
+        return self._aero_action_where_used(self.name)
+
+    def _aero_action_where_used(self, origin):
+        """Open the products that contain any of these lots, at any level."""
         return {
             "type": "ir.actions.act_window",
-            "name": self.env._("Affected by %s", self.name),
+            "name": self.env._("Affected by %s", origin),
             "res_model": "stock.lot",
             "view_mode": "list,form",
             "views": [

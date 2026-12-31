@@ -1,0 +1,9 @@
+id,name,serial_no,model,category_id/id,aero_measuring,technician_user_id/id
+aero_demo.cihaz_terazi,Hassas Terazi,TRZ-01,0-3 kg / 0.01 g,aero_demo.kat_olcum,1,aero_demo.kul_kalite
+aero_demo.cihaz_kumpas,Dijital Kumpas,KMP-01,0-150 mm,aero_demo.kat_olcum,1,aero_demo.kul_kalite
+aero_demo.cihaz_multimetre,Dijital Multimetre,MLT-01,0-60 V DC,aero_demo.kat_olcum,1,aero_demo.kul_kalite
+aero_demo.cihaz_kompresyon,Kompresyon Ölçer,KPR-01,0-20 bar,aero_demo.kat_olcum,1,aero_demo.kul_kalite
+aero_demo.cihaz_mikrometre,Dijital Mikrometre,MKR-01,0-25 mm,aero_demo.kat_olcum,1,aero_demo.kul_kalite
+aero_demo.cihaz_mikrometre_yedek,Dijital Mikrometre (yedek),MKR-02,0-25 mm,aero_demo.kat_olcum,1,aero_demo.kul_kalite
+aero_demo.cihaz_kantar,Uçak Kantarı,KNT-K01,3 x 100 kg,aero_demo.kat_olcum,1,aero_demo.kul_kalite
+aero_demo.cihaz_takometre,Optik Takometre,TKM-01,60-20000 dev/dk,aero_demo.kat_olcum,1,aero_demo.kul_kalite
