@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+approval_read,approval read,model_aero_supplier_approval,base.group_user,1,0,0,0
+approval_manager,approval manager,model_aero_supplier_approval,group_aero_quality_manager,1,1,1,1
+template_read,template read,model_aero_inspection_template,base.group_user,1,0,0,0
+template_manager,template manager,model_aero_inspection_template,group_aero_quality_manager,1,1,1,1
+template_line_read,template line read,model_aero_inspection_template_line,base.group_user,1,0,0,0
+template_line_manager,template line manager,model_aero_inspection_template_line,group_aero_quality_manager,1,1,1,1
+inspection_read,inspection read,model_aero_inspection,base.group_user,1,0,0,0
+inspection_user,inspection user,model_aero_inspection,group_aero_quality_user,1,1,1,0
+inspection_manager,inspection manager,model_aero_inspection,group_aero_quality_manager,1,1,1,1
+inspection_line_read,inspection line read,model_aero_inspection_line,base.group_user,1,0,0,0
+inspection_line_user,inspection line user,model_aero_inspection_line,group_aero_quality_user,1,1,1,0
+inspection_line_manager,inspection line manager,model_aero_inspection_line,group_aero_quality_manager,1,1,1,1
+ncr_read,ncr read,model_aero_nonconformance,base.group_user,1,0,0,0
+ncr_user,ncr user,model_aero_nonconformance,group_aero_quality_user,1,1,1,0
+report_user,report user,model_aero_quality_report,group_aero_quality_user,1,0,0,0

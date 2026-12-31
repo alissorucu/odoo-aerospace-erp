@@ -1,0 +1,21 @@
+id,product_tmpl_id,product_qty,code,bom_line_ids/id,bom_line_ids/product_id,bom_line_ids/product_qty
+aero_demo.agac_govde,DH100-GVD,1,GVD Rev.A,aero_demo.agac_govde_s1,KMP-101,12
+,,,,aero_demo.agac_govde_s2,KMP-102,6
+,,,,aero_demo.agac_govde_s3,KMP-103,3
+,,,,aero_demo.agac_govde_s4,BGL-501,40
+aero_demo.agac_kanat,DH100-KNT,1,KNT Rev.A,aero_demo.agac_kanat_s1,KMP-101,8
+,,,,aero_demo.agac_kanat_s2,KMP-102,4
+,,,,aero_demo.agac_kanat_s3,KMP-103,2
+,,,,aero_demo.agac_kanat_s4,AVY-204,2
+,,,,aero_demo.agac_kanat_s5,BGL-501,24
+aero_demo.agac_aviyonik,DH100-AVY,1,AVY Rev.B,aero_demo.agac_aviyonik_s1,AVY-201,1
+,,,,aero_demo.agac_aviyonik_s2,AVY-202,1
+,,,,aero_demo.agac_aviyonik_s3,AVY-203,1
+,,,,aero_demo.agac_aviyonik_s4,BGL-501,12
+aero_demo.agac_dh100,DH100,1,DH100 Rev.A,aero_demo.agac_dh100_s1,DH100-GVD,1
+,,,,aero_demo.agac_dh100_s2,DH100-KNT,2
+,,,,aero_demo.agac_dh100_s3,DH100-AVY,1
+,,,,aero_demo.agac_dh100_s4,ITK-301,1
+,,,,aero_demo.agac_dh100_s5,MEK-401,1
+,,,,aero_demo.agac_dh100_s6,MEK-402,1
+,,,,aero_demo.agac_dh100_s7,BGL-501,16

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_nonconformance" model="ir.actions.report">
+        <field name="name">Nonconformance Report</field>
+        <field name="model">aero.nonconformance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">aero_quality.report_nonconformance</field>
+        <field name="report_file">aero_quality.report_nonconformance</field>
+        <field name="print_report_name">object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_aero_nonconformance"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_nonconformance_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>Nonconformance Report <span t-field="o.name"/></h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <div><strong>Product:</strong> <span t-field="o.product_id.display_name"/></div>
+                        <div><strong>Lot / Serial Number:</strong> <span t-field="o.lot_id.name"/></div>
+                        <div><strong>Affected Quantity:</strong> <span t-field="o.quantity"/> <span t-field="o.product_id.uom_id.name"/></div>
+                        <div t-if="o.partner_id"><strong>Supplier:</strong> <span t-field="o.partner_id.name"/></div>
+                    </div>
+                    <div class="col-6">
+                        <div><strong>Severity:</strong> <span t-field="o.severity"/></div>
+                        <div><strong>Status:</strong> <span t-field="o.state"/></div>
+                        <div><strong>Opened On:</strong> <span t-field="o.create_date" t-options="{'widget': 'date'}"/></div>
+                        <div t-if="o.inspection_id"><strong>Inspection:</strong> <span t-field="o.inspection_id.name"/></div>
+                    </div>
+                </div>
+                <h4>Description</h4>
+                <p t-field="o.description"/>
+                <h4>Root Cause</h4>
+                <p><t t-if="o.root_cause"><span t-field="o.root_cause"/></t><t t-else="">-</t></p>
+                <h4>Corrective Action</h4>
+                <p><t t-if="o.corrective_action"><span t-field="o.corrective_action"/></t><t t-else="">-</t></p>
+                <h4>Decision</h4>
+                <p t-if="o.state == 'closed'">
+                    <strong><span t-field="o.disposition"/></strong><br/>
+                    Decided by <span t-field="o.decided_by_id.name"/> on <span t-field="o.closed_date" t-options="{'widget': 'date'}"/>
+                </p>
+                <p t-else="">Pending.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_nonconformance">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="aero_quality.report_nonconformance_document" t-lang="o.env.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

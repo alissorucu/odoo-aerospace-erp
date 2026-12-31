@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_lot_form_aero" model="ir.ui.view">
+        <field name="name">stock.lot.form.aero</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_aero_request_inspection" type="object" string="Request Inspection"
+                            groups="aero_quality.group_aero_quality_user"
+                            invisible="not id or aero_quality_state in ('quarantine', 'rejected')"
+                            confirm="The lot will be quarantined until the inspection is completed. Continue?"/>
+                    <field name="aero_quality_state" widget="statusbar" statusbar_visible="quarantine,released"/>
+                </header>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_aero_as_built" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        string="As-Built" invisible="not aero_is_manufactured"/>
+                <button name="action_aero_where_used" type="object" class="oe_stat_button" icon="fa-sitemap"
+                        invisible="aero_where_used_count == 0">
+                    <field name="aero_where_used_count" widget="statinfo" string="Installed In"/>
+                </button>
+                <button name="action_aero_inspections" type="object" class="oe_stat_button" icon="fa-check-square-o"
+                        invisible="aero_inspection_count == 0">
+                    <field name="aero_inspection_count" widget="statinfo" string="Inspections"/>
+                </button>
+                <button name="action_aero_nonconformances" type="object" class="oe_stat_button" icon="fa-exclamation-triangle"
+                        invisible="aero_nonconformance_count == 0">
+                    <field name="aero_nonconformance_count" widget="statinfo" string="Nonconformances"/>
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <record id="stock_lot_list_aero" model="ir.ui.view">
+        <field name="name">stock.lot.list.aero</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_tree"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="aero_quality_state" widget="badge" decoration-success="aero_quality_state == 'released'"
+                       decoration-warning="aero_quality_state == 'quarantine'" decoration-danger="aero_quality_state == 'rejected'"
+                       decoration-muted="aero_quality_state == 'none'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock_lot_search_aero" model="ir.ui.view">
+        <field name="name">stock.lot.search.aero</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.search_product_lot_filter"/>
+        <field name="arch" type="xml">
+            <filter name="on_hand" position="after">
+                <separator/>
+                <filter name="aero_quarantine" string="Quarantine" domain="[('aero_quality_state', '=', 'quarantine')]"/>
+                <filter name="aero_rejected" string="Rejected" domain="[('aero_quality_state', '=', 'rejected')]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="stock_lot_where_used_list" model="ir.ui.view">
+        <field name="name">stock.lot.where.used.list</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="name" decoration-bf="1"/>
+                <field name="product_id"/>
+                <field name="aero_quality_state" widget="badge" decoration-success="aero_quality_state == 'released'"
+                       decoration-warning="aero_quality_state == 'quarantine'" decoration-danger="aero_quality_state == 'rejected'"
+                       decoration-muted="aero_quality_state == 'none'"/>
+                <field name="location_id" groups="stock.group_stock_multi_locations"/>
+                <field name="partner_ids" string="Customer" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+</odoo>

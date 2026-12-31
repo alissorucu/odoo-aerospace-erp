@@ -1,0 +1,16 @@
+id,default_code,name,categ_id/id,type,is_storable,tracking,uom_id/id,standard_price,list_price,sale_ok,purchase_ok,route_ids/id,aero_part_class,aero_requires_inspection,aero_inspection_template_id/id,aero_export_controlled,aero_local_rate,use_expiration_date,expiration_time
+aero_demo.urun_dh100,DH100,DH-100 Taktik İHA,aero_demo.kat_iha,consu,1,serial,uom.product_uom_unit,0,9500000,1,0,mrp.route_warehouse0_manufacture,flight_safety,1,aero_demo.plan_dh100,0,0,0,0
+aero_demo.urun_govde,DH100-GVD,Gövde Montajı,aero_demo.kat_montaj,consu,1,serial,uom.product_uom_unit,0,0,0,0,mrp.route_warehouse0_manufacture,flight_safety,0,,0,0,0,0
+aero_demo.urun_kanat,DH100-KNT,Kanat Montajı,aero_demo.kat_montaj,consu,1,serial,uom.product_uom_unit,0,0,0,0,mrp.route_warehouse0_manufacture,flight_safety,0,,0,0,0,0
+aero_demo.urun_aviyonik,DH100-AVY,Aviyonik Kutusu,aero_demo.kat_montaj,consu,1,serial,uom.product_uom_unit,0,0,0,0,mrp.route_warehouse0_manufacture,flight_safety,0,,0,0,0,0
+aero_demo.urun_prepreg,KMP-101,Karbon Fiber Prepreg,aero_demo.kat_prepreg,consu,1,lot,uom.product_uom_square_meter,4200,0,0,1,purchase_stock.route_warehouse0_buy,critical,1,aero_demo.plan_prepreg,0,65,1,180
+aero_demo.urun_petek,KMP-102,Aramid Petek Çekirdek,aero_demo.kat_kompozit,consu,1,lot,uom.product_uom_square_meter,2600,0,0,1,purchase_stock.route_warehouse0_buy,critical,1,aero_demo.plan_petek,0,40,0,0
+aero_demo.urun_epoksi,KMP-103,Yapısal Epoksi,aero_demo.kat_kompozit,consu,1,lot,uom.product_uom_kgm,1800,0,0,1,purchase_stock.route_warehouse0_buy,standard,0,,0,70,1,365
+aero_demo.urun_ukb,AVY-201,Uçuş Kontrol Bilgisayarı,aero_demo.kat_aviyonik,consu,1,serial,uom.product_uom_unit,640000,0,0,1,purchase_stock.route_warehouse0_buy,flight_safety,1,aero_demo.plan_aviyonik,0,75,0,0
+aero_demo.urun_gnss,AVY-202,GNSS/INS Birimi,aero_demo.kat_aviyonik,consu,1,serial,uom.product_uom_unit,410000,0,0,1,purchase_stock.route_warehouse0_buy,flight_safety,1,aero_demo.plan_aviyonik,0,60,0,0
+aero_demo.urun_veribagi,AVY-203,Veri Bağı Modemi,aero_demo.kat_aviyonik,consu,1,serial,uom.product_uom_unit,350000,0,0,1,purchase_stock.route_warehouse0_buy,critical,1,aero_demo.plan_aviyonik,0,85,0,0
+aero_demo.urun_servo,AVY-204,Kontrol Yüzeyi Servosu,aero_demo.kat_aviyonik,consu,1,lot,uom.product_uom_unit,38000,0,0,1,purchase_stock.route_warehouse0_buy,critical,1,aero_demo.plan_aviyonik,0,55,0,0
+aero_demo.urun_motor,ITK-301,Pistonlu Motor 50 hp,aero_demo.kat_itki,consu,1,serial,uom.product_uom_unit,1250000,0,0,1,purchase_stock.route_warehouse0_buy,flight_safety,1,aero_demo.plan_motor,1,0,0,0
+aero_demo.urun_pervane,MEK-401,Kompozit Pervane,aero_demo.kat_mekanik,consu,1,lot,uom.product_uom_unit,72000,0,0,1,purchase_stock.route_warehouse0_buy,critical,1,aero_demo.plan_mekanik,0,90,0,0
+aero_demo.urun_inis,MEK-402,İniş Takımı Seti,aero_demo.kat_mekanik,consu,1,lot,uom.product_uom_unit,185000,0,0,1,purchase_stock.route_warehouse0_buy,critical,1,aero_demo.plan_mekanik,0,95,0,0
+aero_demo.urun_civata,BGL-501,Titanyum Cıvata M5,aero_demo.kat_baglanti,consu,1,lot,uom.product_uom_unit,85,0,0,1,purchase_stock.route_warehouse0_buy,standard,0,,0,30,0,0

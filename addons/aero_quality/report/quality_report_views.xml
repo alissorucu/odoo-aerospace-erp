@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_quality_report_graph" model="ir.ui.view">
+        <field name="name">aero.quality.report.graph</field>
+        <field name="model">aero.quality.report</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="0">
+                <field name="partner_id"/>
+                <field name="reject_rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_quality_report_pivot" model="ir.ui.view">
+        <field name="name">aero.quality.report.pivot</field>
+        <field name="model">aero.quality.report</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="partner_id" type="row"/>
+                <field name="lot_count" type="measure"/>
+                <field name="rejected_count" type="measure"/>
+                <field name="reject_rate" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_quality_report_search" model="ir.ui.view">
+        <field name="name">aero.quality.report.search</field>
+        <field name="model">aero.quality.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="categ_id" operator="child_of"/>
+                <filter name="incoming" string="Incoming" domain="[('inspection_type', '=', 'incoming')]"/>
+                <filter name="final" string="Final Acceptance" domain="[('inspection_type', '=', 'final')]"/>
+                <separator/>
+                <filter name="critical" string="Critical Parts" domain="[('part_class', '!=', 'standard')]"/>
+                <separator/>
+                <filter name="inspection_date" string="Inspected On" date="inspection_date"/>
+                <group>
+                    <filter name="group_partner" string="Supplier" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_category" string="Product Category" context="{'group_by': 'categ_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'inspection_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_quality_report" model="ir.actions.act_window">
+        <field name="name">Quality Analysis</field>
+        <field name="res_model">aero.quality.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="context">{'search_default_incoming': 1}</field>
+    </record>
+</odoo>

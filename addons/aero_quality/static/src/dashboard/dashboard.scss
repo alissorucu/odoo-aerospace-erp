@@ -1,0 +1,107 @@
+.o_aero_dashboard {
+    --aero-accepted: #257de0;
+    --aero-rejected: #dc3c3d;
+
+    .card {
+        border-radius: 8px;
+    }
+
+    .o_aero_tile:hover {
+        border-color: var(--aero-accepted);
+    }
+
+    .o_aero_value {
+        font-size: 2rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .o_aero_bar_row {
+        display: grid;
+        grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 4rem;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 6px 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        text-align: start;
+
+        &:hover .o_aero_bar_label {
+            text-decoration: underline;
+        }
+    }
+
+    .o_aero_bar_track {
+        display: block;
+        border-left: 1px solid $gray-400;
+    }
+
+    .o_aero_bar {
+        display: block;
+        height: 16px;
+        border-radius: 0 4px 4px 0;
+        background: var(--aero-accepted);
+    }
+
+    .o_aero_bar_value,
+    .o_aero_total {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_aero_columns {
+        display: flex;
+        justify-content: space-around;
+        height: 220px;
+    }
+
+    .o_aero_column {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .o_aero_stack {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 2px;
+        width: 100%;
+        min-height: 0;
+        border-bottom: 1px solid $gray-400;
+
+        span {
+            width: 24px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .o_aero_total {
+            flex-shrink: 0;
+        }
+
+        .o_aero_total + span {
+            border-radius: 4px 4px 0 0;
+        }
+    }
+
+    .o_aero_accepted {
+        background: var(--aero-accepted);
+    }
+
+    .o_aero_rejected {
+        background: var(--aero-rejected);
+    }
+
+    .o_aero_key {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-inline-end: 6px;
+        border-radius: 2px;
+    }
+}

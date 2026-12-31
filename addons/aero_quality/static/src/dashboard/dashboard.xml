@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="aero_quality.Dashboard">
+        <Layout display="display">
+            <div class="o_aero_dashboard container-xxl p-3">
+                <div class="row g-3 mb-3">
+                    <div t-foreach="state.data.kpis" t-as="kpi" t-key="kpi.model + kpi_index" class="col-6 col-xl-3">
+                        <button class="o_aero_tile card w-100 h-100 p-3 text-start" t-on-click="() => this.openKpi(kpi)">
+                            <span class="text-muted" t-out="kpi.label"/>
+                            <span class="o_aero_value" t-out="kpi.value"/>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <section class="col-12 col-xl-6">
+                        <div class="card h-100 p-3">
+                            <header class="d-flex justify-content-between align-items-baseline mb-3">
+                                <div>
+                                    <h5 class="mb-0">Rejected lots by supplier</h5>
+                                    <small class="text-muted">Share of inspected lots, last <t t-out="state.data.rate_days"/> days</small>
+                                </div>
+                                <button class="btn btn-link p-0" t-on-click="openAnalysis">Analysis</button>
+                            </header>
+                            <p t-if="!hasSuppliers" class="text-muted">No incoming inspection was completed in this period.</p>
+                            <button t-foreach="state.data.suppliers" t-as="supplier" t-key="supplier.id"
+                                    class="o_aero_bar_row" t-att-data-tooltip="supplierTooltip(supplier)"
+                                    t-on-click="() => this.openSupplier(supplier)">
+                                <span class="o_aero_bar_label text-truncate" t-out="supplier.name"/>
+                                <span class="o_aero_bar_track">
+                                    <span class="o_aero_bar" t-att-style="'width: ' + supplierWidth(supplier)"/>
+                                </span>
+                                <span class="o_aero_bar_value"><t t-out="formatRate(supplier.rate)"/></span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="col-12 col-xl-6">
+                        <div class="card h-100 p-3">
+                            <header class="d-flex justify-content-between align-items-baseline mb-3">
+                                <div>
+                                    <h5 class="mb-0">Inspected lots per month</h5>
+                                    <small class="text-muted">All inspection types</small>
+                                </div>
+                                <div class="d-flex gap-3 small text-muted">
+                                    <span><i class="o_aero_key o_aero_accepted"/>Accepted</span>
+                                    <span><i class="o_aero_key o_aero_rejected"/>Rejected</span>
+                                </div>
+                            </header>
+                            <div class="o_aero_columns">
+                                <div t-foreach="state.data.trend" t-as="month" t-key="month.month" class="o_aero_column"
+                                     t-att-data-tooltip="trendTooltip(month)">
+                                    <div class="o_aero_stack">
+                                        <span class="o_aero_total" t-out="month.accepted + month.rejected"/>
+                                        <span t-if="month.rejected" class="o_aero_rejected" t-att-style="'height: ' + trendHeight(month.rejected)"/>
+                                        <span t-if="month.accepted" class="o_aero_accepted" t-att-style="'height: ' + trendHeight(month.accepted)"/>
+                                    </div>
+                                    <span class="small text-muted" t-out="monthLabel(month)"/>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="card p-3">
+                    <h5>Waiting the longest</h5>
+                    <p t-if="!state.data.worklist.length" class="text-muted mb-0">Nothing is waiting for quality.</p>
+                    <div t-else="" class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th><th>Product</th><th>Lot</th><th>Status</th><th class="text-end">Days</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.data.worklist" t-as="row" t-key="row.model + row.id" class="cursor-pointer"
+                                    t-on-click="() => this.openRow(row)">
+                                    <td><a href="#" class="fw-bold" t-on-click.prevent="() => {}" t-out="row.reference"/></td>
+                                    <td t-out="row.product"/>
+                                    <td t-out="row.lot"/>
+                                    <td t-out="row.status"/>
+                                    <td class="text-end" t-out="row.days"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </Layout>
+    </t>
+</templates>

@@ -1,0 +1,1993 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* aero_quality
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 11:18+0000\n"
+"PO-Revision-Date: 2026-12-31 11:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.js:0
+msgid "%(accepted)s accepted, %(rejected)s rejected"
+msgstr "%(accepted)s kabul, %(rejected)s ret"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "%(name)s: measured %(value)g %(unit)s, accepted %(low)g to %(high)g"
+msgstr ""
+"%(name)s: ölçülen %(value)g %(unit)s, kabul aralığı %(low)g - %(high)g"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/purchase_order.py:0
+msgid ""
+"%(partner)s has no valid supplier approval for these critical parts:\n"
+"%(products)s"
+msgstr ""
+"%(partner)s için şu kritik parçalarda geçerli bir tedarikçi onayı yok:\n"
+"%(products)s"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/stock_move_line.py:0
+msgid ""
+"%(product)s, lot %(lot)s cannot be used. Its shelf life ended on %(date)s."
+msgstr ""
+"%(product)s, lot %(lot)s kullanılamaz. Raf ömrü %(date)s tarihinde doldu."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/stock_move_line.py:0
+msgid ""
+"%(product)s, lot %(lot)s cannot be used. Quality status: %(state)s.\n"
+"The lot must first pass its quality inspection."
+msgstr ""
+"%(product)s, lot %(lot)s kullanılamaz. Kalite durumu: %(state)s.\n"
+"Lotun önce kalite kontrolünden geçmesi gerekir."
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.js:0
+msgid "%(rejected)s of %(lots)s lots rejected"
+msgstr "%(rejected)s ret, toplam %(lots)s lot"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "%s is already completed."
+msgstr "%s zaten tamamlanmış."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/audit_mixin.py:0
+msgid "%s is closed and can no longer be changed."
+msgstr "%s kapandı, artık değiştirilemez."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+msgid "%s is not open."
+msgstr "%s açık durumda değil."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+msgid "%s must be under review first."
+msgstr "%s önce incelemeye alınmalı."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+msgid "%s was not received from a supplier, it cannot be returned."
+msgstr "%s bir tedarikçiden teslim alınmamış, iade edilemez."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "%s: a critical part needs its certificate of conformity number."
+msgstr "%s: kritik parça için uygunluk sertifikası numarası zorunludur."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "%s: add at least one check before releasing the lot."
+msgstr "%s: lotu serbest bırakmadan önce en az bir kontrol ekleyin."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+msgid "%s: enter the root cause and the decision before closing."
+msgstr "%s: kapatmadan önce kök nedeni ve kararı girin."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "%s: every check must be completed and passed."
+msgstr "%s: bütün kontroller tamamlanmış ve uygun olmalı."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "%s: not OK"
+msgstr "%s: uygun değil"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/product_template.py:0
+msgid ""
+"%s: products that require inspection must be tracked by lot or serial "
+"number."
+msgstr "%s: kontrol zorunlu ürünler lot veya seri numarasıyla izlenmelidir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "%s: record the failed check, or explain the problem in the notes."
+msgstr ""
+"%s: uygun olmayan kontrolü işaretleyin veya sorunu notlarda açıklayın."
+
+#. module: aero_quality
+#: model:ir.actions.report,print_report_name:aero_quality.action_report_as_built
+msgid "'As-Built - %s' % object.name"
+msgstr "'As-Built - %s' % object.name"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid ", inspected by"
+msgstr ", kontrol eden:"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "1. Final Acceptance"
+msgstr "1. Son Kabul"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "2. Differences With the Planned Configuration"
+msgstr "2. Planlanan Yapıdan Farklar"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "3. Installed Components ("
+msgstr "3. Takılı Parçalar ("
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid ""
+"<br/>\n"
+"                    Decided by"
+msgstr "<br/> Kararı veren:"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.partner_form_aero
+msgid "<span class=\"o_stat_text\">Supplier Approval</span>"
+msgstr "<span class=\"o_stat_text\">Tedarikçi Onayı</span>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "<strong>Affected Quantity:</strong>"
+msgstr "<strong>Etkilenen Miktar:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "<strong>Bill of Materials:</strong>"
+msgstr "<strong>Ürün Ağacı:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "<strong>Completed On:</strong>"
+msgstr "<strong>Tamamlanma:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "<strong>Inspection:</strong>"
+msgstr "<strong>Kontrol:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "<strong>Lot / Serial Number:</strong>"
+msgstr "<strong>Lot / Seri No:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "<strong>Manufacturing Order:</strong>"
+msgstr "<strong>Üretim Emri:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "<strong>Opened On:</strong>"
+msgstr "<strong>Açılış:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "<strong>Product:</strong>"
+msgstr "<strong>Ürün:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "<strong>Quality Status:</strong>"
+msgstr "<strong>Kalite Durumu:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "<strong>Serial Number:</strong>"
+msgstr "<strong>Seri No:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "<strong>Severity:</strong>"
+msgstr "<strong>Önem:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "<strong>Status:</strong>"
+msgstr "<strong>Durum:</strong>"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "<strong>Supplier:</strong>"
+msgstr "<strong>Tedarikçi:</strong>"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "A completed inspection cannot be deleted."
+msgstr "Tamamlanmış bir kontrol silinemez."
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_nonconformance
+msgid ""
+"A failed inspection opens one by itself. You can also create one for a "
+"problem found later."
+msgstr ""
+"Kontrolden geçemeyen lot için kendiliğinden açılır. Sonradan fark edilen "
+"sorunlar için elle de açabilirsiniz."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+msgid "A nonconformance report cannot be deleted, only closed."
+msgstr "Uygunsuzluk raporu silinemez, yalnızca kapatılır."
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_inspection_template
+msgid ""
+"A plan lists the checks of a product. Open inspections keep the checks they "
+"started with."
+msgstr ""
+"Plan, bir ürünün kontrol maddelerini listeler. Açık kontroller başladıkları "
+"maddelerle devam eder."
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__certificate_type__as9100
+msgid "AS9100"
+msgstr "AS9100"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__certificate_type__as9120
+msgid "AS9120"
+msgstr "AS9120"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Accepted"
+msgstr "Kabul"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Accepted Range"
+msgstr "Kabul Aralığı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_needaction
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_needaction
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_exception_decoration
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_exception_decoration
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_state
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_state
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_type_icon
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_type_icon
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü İmgesi"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Actual"
+msgstr "Gerçekleşen"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_purchase_order__aero_export_controlled
+msgid "Aero Export Controlled"
+msgstr "İhracat Kontrolüne Tabi Parça İçerir"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_production__aero_inspection_count
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__aero_inspection_count
+#: model:ir.model.fields,field_description:aero_quality.field_stock_picking__aero_inspection_count
+msgid "Aero Inspection Count"
+msgstr "Kontrol Sayısı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__aero_is_manufactured
+msgid "Aero Is Manufactured"
+msgstr "Üretilmiş"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__aero_nonconformance_count
+msgid "Aero Nonconformance Count"
+msgstr "Uygunsuzluk Sayısı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_purchase_order__aero_purchase_warning
+msgid "Aero Purchase Warning"
+msgstr "Satınalma Uyarısı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__aero_where_used_count
+msgid "Aero Where Used Count"
+msgstr "Takıldığı Ürün Sayısı"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.product_template_form_aero
+msgid "Aerospace"
+msgstr "Havacılık"
+
+#. module: aero_quality
+#: model:ir.ui.menu,name:aero_quality.menu_aero_root
+#: model:res.groups.privilege,name:aero_quality.privilege_aero_quality
+msgid "Aerospace Quality"
+msgstr "Havacılık Kalite"
+
+#. module: aero_quality
+#: model:ir.actions.server,name:aero_quality.cron_remind_expiring_approvals_ir_actions_server
+msgid "Aerospace Quality: remind expiring supplier approvals"
+msgstr "Havacılık Kalite: süresi dolan tedarikçi onaylarını hatırlat"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__affected_lot_count
+msgid "Affected Products"
+msgstr "Etkilenen Ürün"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__quantity
+msgid "Affected Quantity"
+msgstr "Etkilenen Miktar"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/stock_lot.py:0
+msgid "Affected by %s"
+msgstr "%s lotundan etkilenenler"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
+msgid "All categories"
+msgstr "Tüm kategoriler"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "All inspection types"
+msgstr "Bütün kontrol türleri"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/purchase_order.py:0
+msgid ""
+"An export licence or end-user certificate number is required for:\n"
+"%(products)s"
+msgstr ""
+"Şu ürünler için ihracat lisansı veya son kullanıcı belgesi numarası gerekli:\n"
+"%(products)s"
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_inspection
+msgid ""
+"An inspection opens by itself when a product that requires it is received or"
+" manufactured."
+msgstr ""
+"Kontrol zorunlu bir ürün teslim alındığında veya üretildiğinde kendiliğinden"
+" açılır."
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Analysis"
+msgstr "Analiz"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "Apply Decision and Close"
+msgstr "Kararı Uygula ve Kapat"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/dashboard.py:0
+msgid "Approvals Expiring in 60 Days"
+msgstr "60 Gün İçinde Dolacak Onay"
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_supplier_approval
+msgid "Approve a supplier"
+msgstr "Bir tedarikçiyi onaylayın"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__res_partner__aero_approval_state__approved
+msgid "Approved"
+msgstr "Onaylı"
+
+#. module: aero_quality
+#: model:ir.actions.act_window,name:aero_quality.action_supplier_approval
+#: model:ir.ui.menu,name:aero_quality.menu_aero_approval
+msgid "Approved Suppliers"
+msgstr "Onaylı Tedarikçiler"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_template_form
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_form_aero
+msgid "As-Built"
+msgstr "As-Built"
+
+#. module: aero_quality
+#: model:ir.actions.report,name:aero_quality.action_report_as_built
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "As-Built Record"
+msgstr "As-Built Kaydı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_attachment_count
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_attachment_count
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
+msgid "Audit findings, conditions, limits of the approval"
+msgstr "Denetim bulguları, koşullar, onayın sınırları"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_audit_mixin
+msgid "Audit-Protected Record"
+msgstr "Denetim Korumalı Kayıt"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__certificate_type
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_search
+msgid "Basis"
+msgstr "Dayanak"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_mrp_bom
+msgid "Bill of Material"
+msgstr "Ürün Reçetesi"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/dashboard.py:0
+msgid "Blocked Lots in Stock"
+msgstr "Stoktaki Bloke Lot"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__categ_id
+msgid "Categ"
+msgstr ""
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__certificate_file
+msgid "Certificate"
+msgstr "Sertifika"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__coc_file
+msgid "Certificate File"
+msgstr "Sertifika Dosyası"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__certificate_filename
+msgid "Certificate Filename"
+msgstr "Sertifika Dosya Adı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__certificate_number
+msgid "Certificate Number"
+msgstr "Sertifika No"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__coc_number
+msgid "Certificate of Conformity"
+msgstr "Uygunluk Sertifikası"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__name
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Check"
+msgstr "Kontrol Maddesi"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__line_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__line_ids
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "Checks"
+msgstr "Kontrol Maddeleri"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__state__closed
+msgid "Closed"
+msgstr "Kapandı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__closed_date
+msgid "Closed On"
+msgstr "Kapanış"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__coc_filename
+msgid "Coc Filename"
+msgstr "Uygunluk Sertifikası Dosya Adı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__coc_required
+msgid "Coc Required"
+msgstr "Uygunluk Sertifikası Zorunlu"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__company_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__company_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Component"
+msgstr "Parça"
+
+#. module: aero_quality
+#: model:ir.ui.menu,name:aero_quality.menu_aero_config
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__corrective_action
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "Corrective Action"
+msgstr "Düzeltici Faaliyet"
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_inspection_template
+msgid "Create an inspection plan"
+msgstr "Bir kontrol planı oluşturun"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__create_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__create_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__create_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__create_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__create_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__create_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__create_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__create_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__create_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__create_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_quality_report__part_class__critical
+#: model:ir.model.fields.selection,name:aero_quality.selection__product_template__aero_part_class__critical
+msgid "Critical"
+msgstr "Kritik"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
+msgid "Critical Parts"
+msgstr "Kritik Parçalar"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__part_class
+#: model:ir.model.fields,help:aero_quality.field_product_product__aero_part_class
+#: model:ir.model.fields,help:aero_quality.field_product_template__aero_part_class
+msgid "Critical classes can only be purchased from an approved supplier."
+msgstr "Kritik sınıflar yalnızca onaylı tedarikçiden alınabilir."
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_supplier_approval
+msgid ""
+"Critical parts can only be ordered from suppliers with a valid approval for "
+"their category."
+msgstr ""
+"Kritik parçalar yalnızca kategorisi için geçerli onayı olan tedarikçiden "
+"sipariş edilebilir."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_where_used_list
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Customer Representative"
+msgstr "Müşteri Temsilcisi"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection__inspection_type__return
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_quality_report__inspection_type__return
+msgid "Customer Return"
+msgstr "Müşteri İadesi"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Days"
+msgstr "Gün"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__decided_by_id
+msgid "Decided By"
+msgstr "Kararı Veren"
+
+#. module: aero_quality
+#: model:res.groups,comment:aero_quality.group_aero_quality_manager
+msgid ""
+"Decides on nonconformances, manages inspection plans and supplier approvals."
+msgstr ""
+"Uygunsuzluk kararını verir, kontrol planlarını ve tedarikçi onaylarını "
+"yönetir."
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__disposition
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
+msgid "Decision"
+msgstr "Karar"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "Bütün stok hareketleri için kullanılan varsayılan ölçü birimi."
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__description
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_audit_mixin__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_dashboard__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_product_template__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_res_partner__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_stock_location__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_stock_move__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:aero_quality.field_stock_quant__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_product_product__aero_requires_inspection
+#: model:ir.model.fields,help:aero_quality.field_product_template__aero_requires_inspection
+#: model:ir.model.fields,help:aero_quality.field_stock_lot__aero_requires_inspection
+msgid ""
+"Each lot is quarantined until it is inspected: on receipt for purchased "
+"parts, at the end of production for manufactured ones."
+msgstr ""
+"Her lot kontrol edilene kadar karantinada kalır: satın alınan parçada teslim"
+" alındığında, üretilen parçada üretim bitince."
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__state__expired
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_search
+msgid "Expired"
+msgstr "Süresi Doldu"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__state__expiring
+#: model:ir.model.fields.selection,name:aero_quality.selection__res_partner__aero_approval_state__expiring
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
+msgid "Expiring Soon"
+msgstr "Süresi Doluyor"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_product_product__aero_export_controlled
+#: model:ir.model.fields,field_description:aero_quality.field_product_template__aero_export_controlled
+msgid "Export Controlled"
+msgstr "İhracat Kontrolüne Tabi"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_purchase_order__aero_export_license
+msgid "Export Licence / End-User Certificate"
+msgstr "İhracat Lisansı / Son Kullanıcı Belgesi"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_line__result__fail
+msgid "Fail"
+msgstr "Uygun Değil"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "Fail and Open NCR"
+msgstr "Reddet ve NCR Aç"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection__state__failed
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
+msgid "Failed"
+msgstr "Ret"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection__inspection_type__final
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_quality_report__inspection_type__final
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
+msgid "Final Acceptance"
+msgstr "Son Kabul"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__visual_result
+msgid "Finding"
+msgstr "Bulgu"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_quality_report__part_class__flight_safety
+#: model:ir.model.fields.selection,name:aero_quality.selection__product_template__aero_part_class__flight_safety
+msgid "Flight Safety Critical"
+msgstr "Uçuş Emniyeti Kritik"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_follower_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_follower_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_partner_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_partner_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş ortakları)"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__activity_type_icon
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__activity_type_icon
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Yazı tipi harika simgesi ör. fa-görevler"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__has_message
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__has_message
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_audit_mixin__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_dashboard__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__id
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__id
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_production__id
+#: model:ir.model.fields,field_description:aero_quality.field_product_template__id
+#: model:ir.model.fields,field_description:aero_quality.field_purchase_order__id
+#: model:ir.model.fields,field_description:aero_quality.field_res_partner__id
+#: model:ir.model.fields,field_description:aero_quality.field_stock_location__id
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__id
+#: model:ir.model.fields,field_description:aero_quality.field_stock_move__id
+#: model:ir.model.fields,field_description:aero_quality.field_stock_move_line__id
+#: model:ir.model.fields,field_description:aero_quality.field_stock_picking__id
+#: model:ir.model.fields,field_description:aero_quality.field_stock_quant__id
+msgid "ID"
+msgstr "ID"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__certificate_type__iso9001
+msgid "ISO 9001"
+msgstr "ISO 9001"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_exception_icon
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_exception_icon
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__activity_exception_icon
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__activity_exception_icon
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisnai bir etkinliği belirtmek için kullanılan simge."
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_needaction
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__message_needaction
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretliyse, yeni mesajlar dikkatinize sunulacak."
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_has_error
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_has_sms_error
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__message_has_error
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__message_has_sms_error
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__message_has_error
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretliyse, bazı mesajlar gönderi hatası içermektedir."
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection__inspection_type__incoming
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_quality_report__inspection_type__incoming
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
+msgid "Incoming"
+msgstr "Giriş"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__inspector_id
+msgid "Inspected By"
+msgstr "Kontrol Eden"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__lot_count
+msgid "Inspected Lots"
+msgstr "Kontrol Edilen Lot"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__inspection_date
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
+msgid "Inspected On"
+msgstr "Kontrol Tarihi"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Inspected lots per month"
+msgstr "Aylık kontrol edilen lot"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__inspection_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__inspection_id
+msgid "Inspection"
+msgstr "Kontrol"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Inspection / Certificate"
+msgstr "Kontrol / Sertifika"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__inspection_date
+msgid "Inspection Date"
+msgstr "Kontrol Tarihi"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_inspection_template
+#: model:ir.model.fields,field_description:aero_quality.field_product_product__aero_inspection_template_id
+#: model:ir.model.fields,field_description:aero_quality.field_product_template__aero_inspection_template_id
+msgid "Inspection Plan"
+msgstr "Kontrol Planı"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_inspection_template_line
+msgid "Inspection Plan Check"
+msgstr "Kontrol Planı Maddesi"
+
+#. module: aero_quality
+#: model:ir.actions.act_window,name:aero_quality.action_inspection_template
+#: model:ir.ui.menu,name:aero_quality.menu_aero_template
+msgid "Inspection Plans"
+msgstr "Kontrol Planları"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_product_product__aero_requires_inspection
+#: model:ir.model.fields,field_description:aero_quality.field_product_template__aero_requires_inspection
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__aero_requires_inspection
+msgid "Inspection Required"
+msgstr "Kontrol Zorunlu"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/mrp_production.py:0
+#: code:addons/aero_quality/models/stock_lot.py:0
+#: code:addons/aero_quality/models/stock_picking.py:0
+#: model:ir.actions.act_window,name:aero_quality.action_inspection
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_production__aero_inspection_ids
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__aero_inspection_ids
+#: model:ir.model.fields,field_description:aero_quality.field_stock_picking__aero_inspection_ids
+#: model:ir.ui.menu,name:aero_quality.menu_aero_inspection
+#: model_terms:ir.ui.view,arch_db:aero_quality.mrp_production_form_aero
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_form_aero
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_picking_form_aero
+msgid "Inspections"
+msgstr "Kontroller"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_form_aero
+msgid "Installed In"
+msgstr "Takıldığı Ürün"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_stock_location
+msgid "Inventory Locations"
+msgstr "Stok Konumları"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_is_follower
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_is_follower
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__write_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__write_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__write_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__write_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__write_uid
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__write_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__write_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__write_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__write_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__write_date
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__category_ids
+msgid ""
+"Leave empty to cover every product category. Child categories are included."
+msgstr "Boş bırakılırsa bütün kategorileri kapsar. Alt kategoriler dahildir."
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_product_product__aero_local_rate
+#: model:ir.model.fields,field_description:aero_quality.field_product_template__aero_local_rate
+msgid "Local Content (%)"
+msgstr "Yerli Katkı (%)"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__aero_local_rate
+msgid "Local Content Indicator (%)"
+msgstr "Yerli Katkı Göstergesi (%)"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/product_template.py:0
+msgid "Local content must be between 0 and 100."
+msgstr "Yerli katkı 0 ile 100 arasında olmalıdır."
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Lot"
+msgstr "Lot"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+msgid "Lot %s is no longer in stock."
+msgstr "%s lotu artık stokta değil."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Lot / Serial"
+msgstr "Lot / Seri"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__lot_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__lot_id
+msgid "Lot / Serial Number"
+msgstr "Lot / Seri No"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lot/Seri"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_stock_location__aero_quarantine
+msgid ""
+"Lots without quality approval can only be moved to quarantine locations."
+msgstr ""
+"Kalite onayı olmayan lotlar yalnızca karantina konumlarına taşınabilir."
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__severity__major
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
+msgid "Major"
+msgstr "Majör"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "Mandatory for critical parts"
+msgstr "Kritik parçada zorunlu"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_mrp_production
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__production_id
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_mrp_bom__aero_material_cost
+msgid "Material Cost"
+msgstr "Malzeme Maliyeti"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__value_max
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__value_max
+msgid "Maximum"
+msgstr "Üst Sınır"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__is_measured
+msgid "Measured"
+msgstr "Ölçüldü"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_line__check_type__measure
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_template_line__check_type__measure
+msgid "Measurement"
+msgstr "Ölçüm"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_has_error
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_has_error
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__value_min
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__value_min
+msgid "Minimum"
+msgstr "Alt Sınır"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__severity__minor
+msgid "Minor"
+msgstr "Minör"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
+msgid "Month"
+msgstr "Ay"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__my_activity_date_deadline
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__my_activity_date_deadline
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
+msgid "My Reports"
+msgstr "Benim Raporlarım"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__certificate_type__nadcap
+msgid "Nadcap"
+msgstr "Nadcap"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_date_deadline
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_date_deadline
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_summary
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_summary
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_type_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_type_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivitie Türü"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "No completed final acceptance."
+msgstr "Tamamlanmış son kabul kaydı yok."
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "No incoming inspection was completed in this period."
+msgstr "Bu dönemde tamamlanan giriş kontrolü yok."
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_nonconformance
+msgid "No open nonconformance"
+msgstr "Açık uygunsuzluk yok"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Nonconformance"
+msgstr "Uygunsuzluk"
+
+#. module: aero_quality
+#: model:ir.actions.report,name:aero_quality.action_report_nonconformance
+#: model:ir.model,name:aero_quality.model_aero_nonconformance
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "Nonconformance Report"
+msgstr "Uygunsuzluk Raporu"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/stock_lot.py:0
+#: model:ir.actions.act_window,name:aero_quality.action_nonconformance
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__nonconformance_ids
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__aero_nonconformance_ids
+#: model:ir.ui.menu,name:aero_quality.menu_aero_nonconformance
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_form_aero
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "Nonconformances"
+msgstr "Uygunsuzluklar"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "None. Every component was consumed as planned."
+msgstr "Yok. Bütün parçalar planlandığı gibi kullanıldı."
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__res_partner__aero_approval_state__not_approved
+msgid "Not Approved"
+msgstr "Onaysız"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
+msgid "Not Closed"
+msgstr "Kapanmamış"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__stock_lot__aero_quality_state__none
+msgid "Not Inspected"
+msgstr "Kontrol Edilmedi"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_line__visual_result__nok
+msgid "Not OK"
+msgstr "Uygun Değil"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__state__planned
+msgid "Not Started"
+msgstr "Başlamadı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__note
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__note
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "Notes"
+msgstr "Notlar"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Nothing is waiting for quality."
+msgstr "Kalitede bekleyen iş yok."
+
+#. module: aero_quality
+#: model_terms:ir.actions.act_window,help:aero_quality.action_inspection
+msgid "Nothing to inspect"
+msgstr "Kontrol bekleyen lot yok"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_needaction_counter
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_needaction_counter
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_has_error_counter
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_has_error_counter
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata adedi"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_needaction_counter
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__message_needaction_counter
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "İşlem gerektiren mesaj sayısı"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__message_has_error_counter
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__message_has_error_counter
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat hatası olan mesaj adedi"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_line__visual_result__ok
+msgid "OK"
+msgstr "Uygun"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "Observations during the inspection"
+msgstr "Kontrol sırasındaki gözlemler"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__certificate_type__audit
+msgid "On-Site Audit"
+msgstr "Yerinde Denetim"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "Only a quality manager can change the acceptance criteria."
+msgstr "Kabul ölçütlerini yalnızca kalite yöneticisi değiştirebilir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+msgid "Only a quality manager can decide on a nonconformance."
+msgstr "Uygunsuzluk kararını yalnızca kalite yöneticisi verebilir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "Only quality staff can complete an inspection."
+msgstr "Kontrolü yalnızca kalite personeli tamamlayabilir."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/stock_lot.py:0
+msgid "Only quality staff can request an inspection."
+msgstr "Kontrolü yalnızca kalite personeli başlatabilir."
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__state__open
+msgid "Open"
+msgstr "Açık"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/dashboard.py:0
+msgid "Open Nonconformances"
+msgstr "Açık Uygunsuzluk"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_list
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_list
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
+msgid "Opened On"
+msgstr "Açılış"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "Origin"
+msgstr "Kaynak"
+
+#. module: aero_quality
+#: model:ir.ui.menu,name:aero_quality.menu_aero_dashboard
+msgid "Overview"
+msgstr "Genel Bakış"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "Part"
+msgstr "Parça"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__part_class
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__part_class
+#: model:ir.model.fields,field_description:aero_quality.field_product_product__aero_part_class
+#: model:ir.model.fields,field_description:aero_quality.field_product_template__aero_part_class
+msgid "Part Class"
+msgstr "Parça Sınıfı"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_line__result__pass
+msgid "Pass"
+msgstr "Uygun"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "Pass and Release Lot"
+msgstr "Kabul Et ve Lotu Serbest Bırak"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection__state__passed
+msgid "Passed"
+msgstr "Kabul"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_line__result__pending
+msgid "Pending"
+msgstr "Bekliyor"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "Pending."
+msgstr "Bekliyor."
+
+#. module: aero_quality
+#: model:res.groups,comment:aero_quality.group_aero_quality_user
+msgid "Performs inspections and opens nonconformance reports."
+msgstr "Kontrolleri yapar, uygunsuzluk raporu açar."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Planned"
+msgstr "Planlanan"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+#: model:ir.model,name:aero_quality.model_product_template
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__product_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__product_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__product_id
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
+msgid "Product"
+msgstr "Ürün"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
+msgid "Product Category"
+msgstr "Ürün Kategorisi"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Harketleri (Stok Hareket Satırları)"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_purchase_order
+msgid "Purchase Order"
+msgstr "Satınalma Siparişi"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_product_product__aero_export_controlled
+#: model:ir.model.fields,help:aero_quality.field_product_template__aero_export_controlled
+msgid "Purchase orders need a licence or end-user certificate number."
+msgstr ""
+"Satınalma siparişinde lisans veya son kullanıcı belgesi numarası gerekir."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.product_template_form_aero
+msgid "Quality"
+msgstr "Kalite"
+
+#. module: aero_quality
+#: model:ir.actions.act_window,name:aero_quality.action_quality_report
+#: model:ir.model,name:aero_quality.model_aero_quality_report
+#: model:ir.ui.menu,name:aero_quality.menu_aero_report
+msgid "Quality Analysis"
+msgstr "Kalite Analizi"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_quality_dashboard
+msgid "Quality Dashboard"
+msgstr "Kalite Gösterge Paneli"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_inspection
+msgid "Quality Inspection"
+msgstr "Kalite Kontrol"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_inspection_line
+msgid "Quality Inspection Check"
+msgstr "Kalite Kontrol Maddesi"
+
+#. module: aero_quality
+#: model:res.groups,name:aero_quality.group_aero_quality_manager
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Quality Manager"
+msgstr "Kalite Yöneticisi"
+
+#. module: aero_quality
+#: model:ir.actions.client,name:aero_quality.action_quality_dashboard
+msgid "Quality Overview"
+msgstr "Kalite Genel Bakış"
+
+#. module: aero_quality
+#: model:res.groups,name:aero_quality.group_aero_quality_user
+msgid "Quality Staff"
+msgstr "Kalite Personeli"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_stock_lot__aero_quality_state
+msgid "Quality Status"
+msgstr "Kalite Durumu"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__quantity
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_stock_quant
+msgid "Quants"
+msgstr "Stoklar"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__stock_lot__aero_quality_state__quarantine
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_search_aero
+msgid "Quarantine"
+msgstr "Karantina"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_stock_location__aero_quarantine
+msgid "Quarantine Location"
+msgstr "Karantina Konumu"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_product_product__aero_local_rate
+#: model:ir.model.fields,help:aero_quality.field_product_template__aero_local_rate
+msgid ""
+"Rate declared by the supplier of a purchased part. For manufactured products"
+" the rate is computed on the bill of materials."
+msgstr ""
+"Satın alınan parçada tedarikçinin beyan ettiği oran. Üretilen ürünlerde oran"
+" ürün ağacında hesaplanır."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "Re-inspection"
+msgstr "Tekrar Kontrol"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__origin_nonconformance_id
+msgid "Re-inspection After"
+msgstr "Tekrar Kontrolün Nedeni"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__reinspection_ids
+msgid "Re-inspections"
+msgstr "Tekrar Kontroller"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__picking_id
+msgid "Receipt"
+msgstr "Mal Kabul"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__name
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__name
+msgid "Reference"
+msgstr "Referans"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields.selection,name:aero_quality.selection__stock_lot__aero_quality_state__rejected
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_search_aero
+msgid "Rejected"
+msgstr "Ret"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__rejected_count
+msgid "Rejected Lots"
+msgstr "Reddedilen Lot"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Rejected lots by supplier"
+msgstr "Tedarikçiye göre ret oranı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__reject_rate
+msgid "Rejection Rate (%)"
+msgstr "Ret Oranı (%)"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__stock_lot__aero_quality_state__released
+msgid "Released"
+msgstr "Serbest"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__responsible_id
+msgid "Reminded before the approval expires."
+msgstr "Onayın süresi dolmadan hatırlatma alır."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/supplier_approval.py:0
+msgid "Renew the supplier approval"
+msgstr "Tedarikçi onayını yenileyin"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_form_aero
+msgid "Request Inspection"
+msgstr "Kontrol İste"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__responsible_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__responsible_id
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__activity_user_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__activity_user_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__result
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "Result"
+msgstr "Sonuç"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__disposition__return
+msgid "Return to Supplier"
+msgstr "Tedarikçiye İade"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__disposition__rework
+msgid "Rework and Re-inspect"
+msgstr "Yeniden İşle ve Tekrar Kontrol Et"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__root_cause
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "Root Cause"
+msgstr "Kök Neden"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__message_has_sms_error
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__message_has_sms_error
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS İleti hatası"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__category_ids
+msgid "Scope"
+msgstr "Kapsam"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__disposition__scrap
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "Scrap"
+msgstr "Hurda"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/nonconformance.py:0
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__scrap_ids
+msgid "Scrap Orders"
+msgstr "Hurda Kayıtları"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "Send to Review"
+msgstr "İncelemeye Al"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__sequence
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__sequence
+msgid "Sequence"
+msgstr "Sıralama"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__severity
+msgid "Severity"
+msgstr "Önem"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Share of inspected lots, last"
+msgstr "Kontrol edilen lotlara oranı, son"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_quality_report__part_class__standard
+#: model:ir.model.fields.selection,name:aero_quality.selection__product_template__aero_part_class__standard
+msgid "Standard"
+msgstr "Standart"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__state
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__state
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__state
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__activity_state
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__activity_state
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere göre durum \n"
+"Gecikmiş\\: Son tarih geçmiş\n"
+"Bugün\\: Aktivite tarihi bugün\n"
+"Planlanmış\\: Gelecek Aktiviteler."
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_stock_move
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__partner_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__partner_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__partner_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__partner_id
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_search
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_quality_report_search
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_search
+msgid "Supplier"
+msgstr "Tedarikçi"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_aero_supplier_approval
+#: model:ir.model.fields,field_description:aero_quality.field_res_partner__aero_approval_state
+#: model:ir.model.fields,field_description:aero_quality.field_res_users__aero_approval_state
+msgid "Supplier Approval"
+msgstr "Tedarikçi Onayı"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/res_partner.py:0
+#: model:ir.model.fields,field_description:aero_quality.field_res_partner__aero_approval_ids
+#: model:ir.model.fields,field_description:aero_quality.field_res_users__aero_approval_ids
+msgid "Supplier Approvals"
+msgstr "Tedarikçi Onayları"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__return_picking_id
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "Supplier Return"
+msgstr "Tedarikçi İadesi"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.product_template_form_aero
+msgid "Supply"
+msgstr "Tedarik"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__suspended
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__state__suspended
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_search
+msgid "Suspended"
+msgstr "Askıda"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__template_id
+msgid "Template"
+msgstr "Plan"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/inspection.py:0
+msgid "The checks of a completed inspection cannot be changed."
+msgstr "Tamamlanmış bir kontrolün maddeleri değiştirilemez."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid ""
+"The decision is applied to the stock right away and the report is locked. "
+"Continue?"
+msgstr "Karar hemen stokta uygulanır ve rapor kilitlenir. Devam edilsin mi?"
+
+#. module: aero_quality
+#: model:ir.model.constraint,message:aero_quality.constraint_aero_supplier_approval_dates_ordered
+msgid "The end date cannot be before the start date."
+msgstr "Bitiş tarihi başlangıç tarihinden önce olamaz."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.stock_lot_form_aero
+msgid ""
+"The lot will be quarantined until the inspection is completed. Continue?"
+msgstr ""
+"Lot, kontrol tamamlanana kadar karantinaya alınacak. Devam edilsin mi?"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_form
+msgid "The lot will be rejected and a nonconformance report opened. Continue?"
+msgstr "Lot reddedilecek ve uygunsuzluk raporu açılacak. Devam edilsin mi?"
+
+#. module: aero_quality
+#: model:ir.model.constraint,message:aero_quality.constraint_aero_inspection_template_line_limits_ordered
+msgid "The maximum cannot be lower than the minimum."
+msgstr "Üst sınır alt sınırdan küçük olamaz."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/stock_lot.py:0
+msgid "The quality status cannot be set by hand. Use a quality inspection."
+msgstr "Kalite durumu elle değiştirilemez. Kalite kontrol kaydı kullanın."
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/audit_mixin.py:0
+msgid "The status can only be changed with the workflow buttons."
+msgstr "Durum yalnızca iş akışı düğmeleriyle değiştirilebilir."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+msgid "There is no completed manufacturing order for this serial number."
+msgstr "Bu seri numarası için tamamlanmış üretim emri yok."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "This lot is already installed in"
+msgstr "Bu lot şu anda"
+
+#. module: aero_quality
+#. odoo-python
+#: code:addons/aero_quality/models/dashboard.py:0
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection__state__draft
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_search
+msgid "To Inspect"
+msgstr "Kontrol Bekliyor"
+
+#. module: aero_quality
+#: model:ir.model,name:aero_quality.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__inspection_type
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__check_type
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__check_type
+#: model:ir.model.fields,field_description:aero_quality.field_aero_quality_report__inspection_type
+msgid "Type"
+msgstr "Tür"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__activity_exception_decoration
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__activity_exception_decoration
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıtlardaki istisna etkinliğinin türü."
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__state__review
+msgid "Under Review"
+msgstr "İncelemede"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__uom_id
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__unit
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_template_line__unit
+msgid "Unit"
+msgstr "Birim"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_nonconformance__disposition__use_as_is
+msgid "Use As Is (Concession)"
+msgstr "Olduğu Gibi Kullan (Sapma İzni)"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_supplier_approval__state__valid
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_search
+msgid "Valid"
+msgstr "Geçerli"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__date_from
+msgid "Valid From"
+msgstr "Geçerlilik Başlangıcı"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__date_to
+msgid "Valid To"
+msgstr "Geçerlilik Bitişi"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_supplier_approval_form
+msgid "Validity"
+msgstr "Geçerlilik"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection_line__measured_value
+msgid "Value"
+msgstr "Değer"
+
+#. module: aero_quality
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_line__check_type__visual
+#: model:ir.model.fields.selection,name:aero_quality.selection__aero_inspection_template_line__check_type__visual
+msgid "Visual / Document"
+msgstr "Görsel / Belge"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "Waiting the longest"
+msgstr "En uzun süredir bekleyenler"
+
+#. module: aero_quality
+#: model:ir.model.fields,field_description:aero_quality.field_aero_inspection__website_message_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_nonconformance__website_message_ids
+#: model:ir.model.fields,field_description:aero_quality.field_aero_supplier_approval__website_message_ids
+msgid "Website Messages"
+msgstr "Websitesi Mesajları"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_aero_inspection__website_message_ids
+#: model:ir.model.fields,help:aero_quality.field_aero_nonconformance__website_message_ids
+#: model:ir.model.fields,help:aero_quality.field_aero_supplier_approval__website_message_ids
+msgid "Website communication history"
+msgstr "Websitesi iletişim geçmişi"
+
+#. module: aero_quality
+#: model:ir.model.fields,help:aero_quality.field_mrp_bom__aero_local_rate
+msgid ""
+"Weighted by direct material cost. Labour and overhead are not included, so "
+"it does not replace the official local content calculation."
+msgstr ""
+"Doğrudan malzeme maliyetine göre ağırlıklıdır. İşçilik ve genel gider dahil "
+"değildir, bu nedenle resmî yerli katkı hesabının yerini tutmaz."
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "What is wrong, and against which requirement?"
+msgstr "Sorun ne, hangi gerekliliğe aykırı?"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "What prevents it from happening again?"
+msgstr "Tekrarlanmasını ne önleyecek?"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid "Why did it happen?"
+msgstr "Neden oldu?"
+
+#. module: aero_quality
+#. odoo-javascript
+#: code:addons/aero_quality/static/src/dashboard/dashboard.xml:0
+msgid "days"
+msgstr "gün"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_inspection_template_form
+msgid "e.g. Carbon prepreg, incoming"
+msgstr "ör. Karbon prepreg girişi"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.view_nonconformance_form
+msgid ""
+"manufactured\n"
+"                        products. Check them before deciding."
+msgstr "üretilmiş üründe takılı. Karar vermeden önce bu ürünleri inceleyin."
+
+#. module: aero_quality
+#: model:ir.actions.report,print_report_name:aero_quality.action_report_nonconformance
+msgid "object.name.replace('/', '-')"
+msgstr "object.name.replace('/', '-')"
+
+#. module: aero_quality
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_as_built_document
+#: model_terms:ir.ui.view,arch_db:aero_quality.report_nonconformance_document
+msgid "on"
+msgstr "–"
+

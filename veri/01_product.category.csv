@@ -1,0 +1,9 @@
+id,name,parent_id/id
+aero_demo.kat_iha,İHA Sistemleri,
+aero_demo.kat_montaj,Alt Montajlar,
+aero_demo.kat_kompozit,Kompozit Malzeme,
+aero_demo.kat_prepreg,Prepreg,aero_demo.kat_kompozit
+aero_demo.kat_aviyonik,Aviyonik,
+aero_demo.kat_itki,İtki Sistemi,
+aero_demo.kat_mekanik,Mekanik Parça,
+aero_demo.kat_baglanti,Bağlantı Elemanı,

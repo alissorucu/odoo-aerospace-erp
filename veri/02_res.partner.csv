@@ -1,0 +1,8 @@
+id,name,is_company,supplier_rank,customer_rank,country_id/id,city
+aero_demo.ted_kompozit,Demo Kompozit Malzeme A.Ş.,1,1,0,base.tr,Bursa
+aero_demo.ted_aviyonik,Demo Aviyonik Sistemler A.Ş.,1,1,0,base.tr,Ankara
+aero_demo.ted_motor,Demo Engine Works GmbH,1,1,0,base.de,Hamburg
+aero_demo.ted_mekanik,Demo Mekanik İşleme Ltd. Şti.,1,1,0,base.tr,Eskişehir
+aero_demo.ted_baglanti,Demo Bağlantı Elemanları A.Ş.,1,1,0,base.tr,Kocaeli
+aero_demo.ted_dagitici,Demo Elektronik Dağıtım Ltd. Şti.,1,1,0,base.tr,İstanbul
+aero_demo.mus_kurum,Demo Savunma Müşterisi,1,0,1,base.tr,Ankara

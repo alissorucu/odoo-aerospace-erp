@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_aero_root" name="Aerospace Quality" sequence="141" groups="group_aero_quality_user"
+              web_icon="aero_quality,static/description/icon.png"/>
+    <menuitem id="menu_aero_dashboard" name="Overview" parent="menu_aero_root" action="action_quality_dashboard" sequence="5"/>
+    <menuitem id="menu_aero_inspection" name="Inspections" parent="menu_aero_root" action="action_inspection" sequence="10"/>
+    <menuitem id="menu_aero_nonconformance" name="Nonconformances" parent="menu_aero_root" action="action_nonconformance" sequence="20"/>
+    <menuitem id="menu_aero_approval" name="Approved Suppliers" parent="menu_aero_root" action="action_supplier_approval" sequence="30"/>
+    <menuitem id="menu_aero_report" name="Quality Analysis" parent="menu_aero_root" action="action_quality_report" sequence="40"/>
+    <menuitem id="menu_aero_config" name="Configuration" parent="menu_aero_root" sequence="90" groups="group_aero_quality_manager"/>
+    <menuitem id="menu_aero_template" name="Inspection Plans" parent="menu_aero_config" action="action_inspection_template" sequence="10"/>
+</odoo>

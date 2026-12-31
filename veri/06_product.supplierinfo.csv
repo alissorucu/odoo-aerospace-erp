@@ -1,0 +1,12 @@
+id,partner_id/id,product_tmpl_id,price,min_qty,delay
+aero_demo.fiyat_prepreg,aero_demo.ted_kompozit,KMP-101,4200,10,21
+aero_demo.fiyat_petek,aero_demo.ted_kompozit,KMP-102,2600,5,21
+aero_demo.fiyat_epoksi,aero_demo.ted_kompozit,KMP-103,1800,1,10
+aero_demo.fiyat_ukb,aero_demo.ted_aviyonik,AVY-201,640000,1,45
+aero_demo.fiyat_gnss,aero_demo.ted_aviyonik,AVY-202,410000,1,45
+aero_demo.fiyat_veribagi,aero_demo.ted_aviyonik,AVY-203,350000,1,30
+aero_demo.fiyat_servo,aero_demo.ted_aviyonik,AVY-204,38000,4,30
+aero_demo.fiyat_motor,aero_demo.ted_motor,ITK-301,1250000,1,90
+aero_demo.fiyat_pervane,aero_demo.ted_mekanik,MEK-401,72000,1,20
+aero_demo.fiyat_inis,aero_demo.ted_mekanik,MEK-402,185000,1,30
+aero_demo.fiyat_civata,aero_demo.ted_baglanti,BGL-501,85,100,7

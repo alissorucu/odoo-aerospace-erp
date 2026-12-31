@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_as_built" model="ir.actions.report">
+        <field name="name">As-Built Record</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">aero_quality.report_as_built</field>
+        <field name="report_file">aero_quality.report_as_built</field>
+        <field name="print_report_name">'As-Built - %s' % object.name</field>
+        <field name="binding_model_id" ref="stock.model_stock_lot"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_as_built_document">
+        <t t-call="web.external_layout">
+            <t t-set="record" t-value="o._aero_as_built()"/>
+            <t t-set="production" t-value="o._aero_produced_lines().move_id.production_id[:1]"/>
+            <t t-set="acceptance" t-value="record['acceptance']"/>
+            <div class="page">
+                <h2>As-Built Record</h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <div><strong>Product:</strong> <span t-field="o.product_id.display_name"/></div>
+                        <div><strong>Serial Number:</strong> <span t-field="o.name"/></div>
+                        <div><strong>Quality Status:</strong> <span t-field="o.aero_quality_state"/></div>
+                    </div>
+                    <div class="col-6">
+                        <div><strong>Manufacturing Order:</strong> <span t-out="production.name or '-'"/></div>
+                        <div><strong>Bill of Materials:</strong> <span t-out="production.bom_id.code or '-'"/></div>
+                        <div><strong>Completed On:</strong> <span t-if="production.date_finished" t-field="production.date_finished" t-options="{'widget': 'date'}"/><span t-else="">-</span></div>
+                    </div>
+                </div>
+
+                <h4>1. Final Acceptance</h4>
+                <p t-if="acceptance">
+                    <span t-field="acceptance.name"/>, inspected by <span t-field="acceptance.inspector_id.name"/>
+                    on <span t-field="acceptance.inspection_date" t-options="{'widget': 'date'}"/>.
+                </p>
+                <table t-if="acceptance" class="table table-sm">
+                    <thead>
+                        <tr><th>Check</th><th class="text-end">Accepted Range</th><th class="text-end">Result</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="acceptance.line_ids" t-as="line">
+                            <td><span t-field="line.name"/></td>
+                            <td class="text-end">
+                                <t t-if="line.check_type == 'measure'"><t t-out="o._aero_format_number(line.value_min)"/> – <t t-out="o._aero_format_number(line.value_max)"/> <t t-out="line.unit"/></t>
+                                <t t-else="">-</t>
+                            </td>
+                            <td class="text-end">
+                                <t t-if="line.check_type == 'measure'"><t t-out="o._aero_format_number(line.measured_value)"/> <t t-out="line.unit"/></t>
+                                <span t-else="" t-field="line.visual_result"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-else="">No completed final acceptance.</p>
+
+                <h4>2. Differences With the Planned Configuration</h4>
+                <p t-if="not record['deviations']">None. Every component was consumed as planned.</p>
+                <table t-else="" class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Manufacturing Order</th><th>Component</th>
+                            <th class="text-end">Planned</th><th class="text-end">Actual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="record['deviations']" t-as="deviation">
+                            <td><span t-out="deviation['production'].name"/></td>
+                            <td><span t-out="deviation['product'].display_name"/></td>
+                            <td class="text-end text-nowrap"><t t-out="o._aero_format_number(deviation['planned'])"/> <t t-out="deviation['uom'].name"/></td>
+                            <td class="text-end text-nowrap"><t t-out="o._aero_format_number(deviation['actual'])"/> <t t-out="deviation['uom'].name"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>3. Installed Components (<t t-out="len(record['rows'])"/>)</h4>
+                <table class="table table-sm" style="table-layout: fixed; width: 100%;">
+                    <thead>
+                        <tr>
+                            <th style="width: 28%">Component</th>
+                            <th style="width: 13%">Lot / Serial</th>
+                            <th class="text-end" style="width: 11%">Quantity</th>
+                            <th style="width: 17%">Supplier</th>
+                            <th style="width: 15%">Inspection / Certificate</th>
+                            <th style="width: 16%">Nonconformance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="record['rows']" t-as="row">
+                            <td>
+                                <div t-att-style="'padding-left: %smm' % ((row['level'] - 1) * 5)">
+                                    <span t-out="row['product'].display_name"/>
+                                </div>
+                            </td>
+                            <td class="text-nowrap"><span t-out="row['lot'].name or '-'"/></td>
+                            <td class="text-end text-nowrap">
+                                <t t-out="o._aero_format_number(row['quantity'])"/> <t t-out="row['uom'].name"/>
+                            </td>
+                            <td><span t-out="row['supplier'].name or '-'"/></td>
+                            <td class="text-nowrap">
+                                <span t-out="row['inspection'].name or '-'"/>
+                                <t t-if="row['inspection'].coc_number"><br/><span t-out="row['inspection'].coc_number"/></t>
+                            </td>
+                            <td>
+                                <div t-foreach="row['nonconformances']" t-as="ncr">
+                                    <span class="text-nowrap" t-out="ncr.name"/>
+                                    <t t-if="ncr.disposition"><br/><span t-field="ncr.disposition"/></t>
+                                </div>
+                                <t t-if="not row['nonconformances']">-</t>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-if="not record['rows']">There is no completed manufacturing order for this serial number.</p>
+
+                <div class="row mt-5" style="page-break-inside: avoid;">
+                    <div class="col-6">Quality Manager<div class="border-bottom mt-5 w-75"/></div>
+                    <div class="col-6">Customer Representative<div class="border-bottom mt-5 w-75"/></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_as_built">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="aero_quality.report_as_built_document" t-lang="o.env.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>
