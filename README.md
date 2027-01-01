@@ -26,20 +26,20 @@ uygunsuzluk (NCR), mühendislik değişikliği (ECO), geri çağırma ve As-Buil
 Gerekenler: Docker Desktop ve Python 3.
 
 ```bash
-./kurulum/kur.sh     # kurar; tekrar çalıştırılırsa modülü ve ana veriyi günceller, veri silmez
-./kurulum/test.sh    # testleri ayrı bir veritabanında çalıştırır
+./setup/kur.sh     # kurar; tekrar çalıştırılırsa modülü ve ana veriyi günceller, veri silmez
+./setup/test.sh    # testleri ayrı bir veritabanında çalıştırır
 ```
 
 Adres: http://127.0.0.1:8069, yalnızca bu bilgisayardan erişilir. Yönetici: `admin` / `admin`.
 Rol kullanıcıları (satınalma, depo, üretim, tasarım mühendisi, kalite, kalite yöneticisi) ve demo parolaları:
-[`veri/04_res.users.csv`](veri/04_res.users.csv).
+[`data/04_res.users.csv`](data/04_res.users.csv).
 
 | İş | Komut |
 |---|---|
 | Başlat | `docker compose up -d --wait` |
 | Durdur (veri kalır) | `docker compose stop` |
 | Yedek al | `mkdir -p backups && docker compose exec -T db pg_dump -U odoo -Fc havacilik_demo > backups/yedek.dump` |
-| **Her şeyi sil** ve sıfırdan kur | `docker compose down -v && rm -f .env && ./kurulum/kur.sh` |
+| **Her şeyi sil** ve sıfırdan kur | `docker compose down -v && rm -f .env && ./setup/kur.sh` |
 
 macOS, Docker'ın Desktop klasörüne erişimi için izin sorabilir. İzin verilmezse konteyner açılmaz.
 
@@ -50,9 +50,9 @@ Parolalar demo içindir. Bu kurulum internete açılmamalıdır.
 | Yol | İçerik |
 |---|---|
 | `addons/aero_quality` | Modül: Python, XML, OWL gösterge paneli, Türkçe çeviri, testler |
-| `veri/` | Ana veri. Odoo'nun içe aktarma ekranından da yüklenebilir |
+| `data/` | Ana veri. Odoo'nun içe aktarma ekranından da yüklenebilir |
 | `scripts/` | JSON-2 API ile veri aktarımı ve örnek senaryo |
-| `kurulum/` | Kurulum, geçmiş veri ve test betikleri |
+| `setup/` | Kurulum, geçmiş veri ve test betikleri |
 | `docs/01-analiz-ve-kapsam.md` | Problem, süreç, gereksinimler, test eşlemesi, sınırlar |
 | `docs/02-kullanici-kilavuzu.md` | Rol bazlı kullanım ve 8 dakikalık sunum akışı |
 | `docs/03-rapor-sorgulari.md` | SQL sorguları (tedarikçi, geri çağırma, NCR, kalibrasyon, revizyon) |

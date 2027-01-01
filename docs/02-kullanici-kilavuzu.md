@@ -11,7 +11,7 @@
 | Kalite Personeli | `kalite` | Kontrolü sonuçlandırır, NCR açar, kalibrasyon kaydeder. Kabul sınırlarını değiştiremez |
 | Kalite Yöneticisi | `kalite.yonetici` | NCR ve mühendislik değişikliği kararını verir, ilk ürünü kabul eder, onaylı tedarikçileri, cihazları ve kontrol planlarını yönetir |
 
-Parolalar `veri/04_res.users.csv` dosyasındadır. Yetki: Ayarlar > Kullanıcılar > *Havacılık Kalite*.
+Parolalar `data/04_res.users.csv` dosyasındadır. Yetki: Ayarlar > Kullanıcılar > *Havacılık Kalite*.
 
 ## Günlük işler
 

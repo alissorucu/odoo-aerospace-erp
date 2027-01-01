@@ -1,4 +1,4 @@
-"""veri/ klasöründeki CSV'leri Odoo'ya yükler.
+"""data/ klasöründeki CSV'leri Odoo'ya yükler.
 
 Her satırın sabit bir dış kimliği (id sütunu) vardır. Betik tekrar çalıştırıldığında
 yeni kayıt açmaz, var olanı günceller.
@@ -15,7 +15,7 @@ import sys
 
 from odoo_api import Odoo
 
-DATA = pathlib.Path(__file__).resolve().parent.parent / "veri"
+DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 # Bu kayıtlar yalnızca bir kez yüklenir: kullanıcı parolasını değiştirmiş olabilir,
 # onaylanmış kalibrasyon ise artık değiştirilemez.
 LOAD_ONCE = ("res.users", "aero.calibration")
