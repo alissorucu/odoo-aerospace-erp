@@ -299,3 +299,23 @@ class TestEngineeringChange(AeroCommon):
         self.assertEqual(materials.count(">B-1<"), 1)
         self.assertEqual(materials.count(">P-1<"), 1)
         self.assertNotIn(">W-1<", materials)
+
+    def test_change_starts_from_a_nonconformance(self):
+        """R14: the engineer starts the change, the quality manager only follows it."""
+        _receipt, lot = self._receive("N-1")
+        self._inspect(lot, passed=False)
+        ncr = lot.aero_nonconformance_ids
+        self.assertEqual(ncr.with_user(self.manager).action_engineering_changes()["view_mode"], "list,form")
+
+        action = ncr.with_user(self.engineer).action_engineering_changes()
+        self.assertEqual(action["view_mode"], "form")
+        change = (
+            self.env["aero.engineering.change"]
+            .with_user(self.engineer)
+            .with_context(action["context"])
+            .create({"title": "Other resin", "bom_id": self.bom.id, "description": "Too much resin"})
+        )
+        self.assertEqual(change.nonconformance_id, ncr)
+        self.assertEqual(change.reason, "nonconformance")
+        self.assertEqual(ncr.with_user(self.manager).action_engineering_changes()["view_mode"], "list,form")
+        self.assertEqual(ncr.engineering_change_count, 1)

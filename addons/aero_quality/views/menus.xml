@@ -16,4 +16,7 @@
     <!-- Production engineers work in the Manufacturing application, not in the quality one. -->
     <menuitem id="menu_mrp_engineering_change" name="Engineering Changes" parent="mrp.menu_mrp_bom" action="action_engineering_change"
               sequence="15" groups="mrp.group_mrp_manager"/>
+    <!-- Engineers start a change from the nonconformance that caused it. -->
+    <menuitem id="menu_aero_nonconformance_mrp" name="Nonconformances" parent="mrp.menu_mrp_bom"
+              action="action_nonconformance" groups="mrp.group_mrp_manager" sequence="16"/>
 </odoo>

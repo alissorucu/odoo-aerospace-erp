@@ -3,5 +3,5 @@ aero_demo.kul_satinalma,satinalma,demo-satinalma,Demo Satınalma,tr_TR,Europe/Is
 aero_demo.kul_depo,depo,demo-depo,Demo Depo,tr_TR,Europe/Istanbul,"base.group_user,stock.group_stock_user"
 aero_demo.kul_uretim,uretim,demo-uretim,Demo Üretim,tr_TR,Europe/Istanbul,"base.group_user,mrp.group_mrp_user,stock.group_stock_user"
 aero_demo.kul_kalite,kalite,demo-kalite,Demo Kalite Kontrol,tr_TR,Europe/Istanbul,"base.group_user,aero_quality.group_aero_quality_user"
-aero_demo.kul_kalite_yonetici,kalite.yonetici,demo-kalite-yonetici,Demo Kalite Yöneticisi,tr_TR,Europe/Istanbul,"base.group_user,aero_quality.group_aero_quality_manager"
+aero_demo.kul_kalite_yonetici,kalite.yonetici,demo-kalite-yonetici,Demo Kalite Yöneticisi,tr_TR,Europe/Istanbul,"base.group_user,aero_quality.group_aero_quality_manager,product.group_product_manager"
 aero_demo.kul_muhendis,muhendis,demo-muhendis,Demo Tasarım Mühendisi,tr_TR,Europe/Istanbul,"base.group_user,mrp.group_mrp_manager"

@@ -301,13 +301,14 @@ class AeroNonconformance(models.Model):
         return self.lot_id.action_aero_where_used()
 
     def action_engineering_changes(self):
-        """List the design changes this report led to, or start the first one."""
+        """List the design changes this report led to, or let an engineer start the first one."""
         self.ensure_one()
+        start = not self.engineering_change_ids and self.env["aero.engineering.change"].has_access("create")
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Engineering Changes"),
             "res_model": "aero.engineering.change",
-            "view_mode": "list,form" if self.engineering_change_ids else "form",
+            "view_mode": "form" if start else "list,form",
             "domain": [("nonconformance_id", "=", self.id)],
             "context": {
                 "default_nonconformance_id": self.id,

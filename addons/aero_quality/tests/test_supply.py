@@ -121,3 +121,7 @@ class TestSupply(AeroCommon):
         # The same values again, and everything else, stay editable.
         product.write({"aero_part_class": "critical", "name": "Prepreg, 200 g"})
         self.assertEqual(self.prepreg.name, "Prepreg, 200 g")
+
+        self.manager.group_ids += self.env.ref("product.group_product_manager")
+        self.prepreg.with_user(self.manager).aero_part_class = "flight_safety"
+        self.assertEqual(self.prepreg.aero_part_class, "flight_safety")

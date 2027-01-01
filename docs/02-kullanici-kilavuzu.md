@@ -9,7 +9,7 @@
 | Üretim | `uretim` | Üretim emrini yürütür. Yalnızca serbest lotları kullanabilir |
 | Tasarım Mühendisi | `muhendis` | Ürün ağacını yönetir, mühendislik değişikliği açar. Kendi değişikliğini onaylayamaz |
 | Kalite Personeli | `kalite` | Kontrolü sonuçlandırır, NCR açar, kalibrasyon kaydeder. Kabul sınırlarını değiştiremez |
-| Kalite Yöneticisi | `kalite.yonetici` | NCR ve mühendislik değişikliği kararını verir, ilk ürünü kabul eder, onaylı tedarikçileri, cihazları ve kontrol planlarını yönetir |
+| Kalite Yöneticisi | `kalite.yonetici` | NCR ve mühendislik değişikliği kararını verir, ilk ürünü kabul eder, ürünlerin kalite sınıfını, onaylı tedarikçileri, cihazları ve kontrol planlarını yönetir |
 
 Parolalar `data/04_res.users.csv` dosyasındadır. Yetki: Ayarlar > Kullanıcılar > *Havacılık Kalite*.
 
@@ -47,7 +47,8 @@ ve laboratuvarın cihazı nasıl bulduğunu girip **Onayla** deyin.
 yöneticisi **Stoktaki Lotları Geri Çek** ile henüz kullanılmamış lotları karantinaya alır.
 
 **Mühendislik değişikliği.** Üretim yapılmış kritik ürün ağacı kilitlidir. Ürün ağacındaki
-**Mühendislik Değişiklikleri** düğmesinden veya bir NCR'nin içinden yeni kayıt açın.
+**Mühendislik Değişiklikleri** düğmesinden yeni kayıt açın. Değişikliğin nedeni bir uygunsuzluksa
+Üretim > Ürünler > Uygunsuzluklar'da NCR'yi açıp oradaki aynı düğmeyi kullanın: neden ve NCR dolu gelir.
 1. Mühendis: **Yeni Revizyon Oluştur**, bileşenleri değiştir, gerekçeyi ve açık üretim emirlerinin
    ne olacağını yaz, **Onaya Gönder**.
 2. Kalite yöneticisi: farkları, birim maliyet ve yerli katkı etkisini incele. **Onayla ve Yayımla**,
