@@ -8,6 +8,10 @@ uygunsuzluk (NCR), mühendislik değişikliği (ECO), geri çağırma ve As-Buil
 
 Şirket, ürün, tedarikçi ve tutarların tamamı kurgudur.
 
+**İlgili proje:** [Prepreg Süre Takibi (SAP CAP)](https://github.com/alissorucu/prepreg-out-time-cap).
+Bu projede karbon kumaşın (prepreg) son kullanma tarihi izlenir. Dondurucunun dışında geçirdiği süreyi
+izleyen uygulamayı ise SAP CAP ve Fiori elements ile ayrıca yazdım. İki proje birbirinden bağımsız çalışır.
+
 ## Ne hazır geliyor, ne geliştirildi?
 
 | Odoo Community 19'dan gelen | Bu projede geliştirilen (`addons/aero_quality`) |
